@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}{{ case.title }} · Practice Journey · BugBounty Hub{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="small mb-2">
+  <a href="{% url 'journey:home' %}">Practice Journey</a> <span aria-hidden="true">›</span>
+  Chapter {{ chapter.chapter.order }}: {{ chapter.chapter.title }} <span aria-hidden="true">›</span>
+  <span aria-current="page">Case {{ position }} of {{ total }}</span>
+</nav>
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ case.title }}</h1>
+    <p class="text-body-secondary mb-0">{{ case.summary }}</p>
+  </div>
+  {% if state.status == "completed" %}<span class="badge text-bg-success">Completed {{ state.completed_at|date:"j M Y" }}</span>
+  {% elif state.status == "updated" %}<span class="badge text-bg-info">Updated since you completed it</span>{% endif %}
+</div>
+
+{% if result and result.newly_completed %}{% include "journey/_celebration.html" %}{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <aside class="journey-brief sticky-aside" aria-labelledby="brief-heading">
+      <p class="journey-brief-label">Case file · practice only</p>
+      <h2 class="h6 mb-1" id="brief-heading">{{ case.program }}</h2>
+      <p class="small text-body-secondary mb-3">{{ case.organisation }}</p>
+      <h3 class="journey-brief-heading">In scope</h3>
+      <ul class="journey-brief-list">{% for item in case.in_scope %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% if case.out_of_scope %}
+      <h3 class="journey-brief-heading">Out of scope</h3>
+      <ul class="journey-brief-list is-out">{% for item in case.out_of_scope %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h3 class="journey-brief-heading">Rules</h3>
+      <ul class="journey-brief-list mb-0">{% for item in case.rules %}<li>{{ item }}</li>{% endfor %}</ul>
+    </aside>
+  </div>
+
+  <div class="col-lg-7">
+    <section class="content-section" aria-labelledby="situation-heading">
+      <h2 class="h5" id="situation-heading">The situation</h2>
+      <p class="journey-situation">{{ case.situation|linebreaksbr }}</p>
+    </section>
+
+    {% if finished %}
+    <section class="content-section journey-takeaway" aria-labelledby="takeaway-heading">
+      <h2 class="h5" id="takeaway-heading">Field note</h2>
+      <p>{{ case.takeaway }}</p>
+      <details class="journey-review">
+        <summary>Review every option and why</summary>
+        {% for question in case.questions %}
+        <h3 class="h6 mt-3">{{ question.prompt }}</h3>
+        <ul class="journey-review-list">
+          {% for option in question.options %}
+          <li class="{% if option.correct %}is-correct{% endif %}"><strong>{{ option.text }}</strong>{% if option.correct %} <span class="badge text-bg-success">Best answer</span>{% endif %}<br><span class="small">{{ option.explanation }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </details>
+    </section>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      {% if next_state %}<a class="btn btn-primary" href="{{ next_state.case|case_url }}">Next: {{ next_state.case.title }}</a>{% endif %}
+      <a class="btn btn-outline-primary" href="{% url 'journey:case' case.chapter case.slug %}?practice=1">Practise this case again</a>
+      <a class="btn btn-link" href="{% url 'journey:home' %}">Back to the map</a>
+    </div>
+    {% else %}
+    <form method="post" novalidate data-journey-case>
+      {% csrf_token %}
+      {% if result and not result.throttled %}
+      <div class="alert {% if result.all_correct %}alert-success{% else %}alert-info{% endif %}" role="status" tabindex="-1" data-journey-result>
+        {% if result.all_correct %}All {{ result.feedback|length }} answers are right.{% else %}{{ result.correct_count }} of {{ result.feedback|length }} right so far. Read the notes below, change what you want and check again: there is no limit on tries.{% endif %}
+      </div>
+      {% endif %}
+      {% for item in questions %}
+      <fieldset class="content-section journey-question{% if item.feedback %}{% if item.feedback.correct %} is-correct{% else %} is-wrong{% endif %}{% endif %}" data-journey-question>
+        <legend class="h6 journey-question-prompt"><span class="journey-question-number">Question {{ forloop.counter }}</span>{{ item.question.prompt }}</legend>
+        {% for option in item.question.options %}
+        <div class="journey-option">
+          <input class="form-check-input" type="radio" name="q-{{ item.question.id }}" id="q-{{ item.question.id }}-{{ option.id }}" value="{{ option.id }}"{% if item.chosen == option.id %} checked{% endif %}{% if item.feedback %} aria-describedby="fb-{{ item.question.id }}"{% endif %}>
+          <label class="form-check-label" for="q-{{ item.question.id }}-{{ option.id }}">{{ option.text }}</label>
+        </div>
+        {% endfor %}
+        {% if item.feedback %}
+        <div class="journey-feedback" id="fb-{{ item.question.id }}" data-journey-feedback>
+          {% if not item.feedback.chosen %}<p class="mb-0"><strong>No answer chosen.</strong> Pick the option you think fits best.</p>
+          {% elif item.feedback.correct %}<p class="mb-0"><strong>Right.</strong> {{ item.feedback.chosen.explanation }}</p>
+          {% else %}<p class="mb-0"><strong>Not quite.</strong> {{ item.feedback.chosen.explanation }}</p>{% endif %}
+        </div>
+        {% endif %}
+      </fieldset>
+      {% endfor %}
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <button type="submit" class="btn btn-primary">Check my answers</button>
+        <span class="small text-body-secondary">Unlimited tries. Your answers are never stored.</span>
+      </div>
+    </form>
+    {% endif %}
+
+    <nav class="journey-pager" aria-label="Other cases">
+      {% if previous %}<a href="{{ previous.case|case_url }}">← {{ previous.case.title }}</a>{% else %}<span></span>{% endif %}
+      <a href="{% url 'journey:home' %}">All cases</a>
+    </nav>
+  </div>
+</div>
+{% endblock %}

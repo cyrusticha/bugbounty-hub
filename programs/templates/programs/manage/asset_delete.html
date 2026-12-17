@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Delete asset · {{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row"><div class="col-lg-8">
+  {% if not program.is_draft %}
+  <h2 class="h5">Assets of published programs are not deleted</h2>
+  <p>Retire <code>{{ asset.identifier }}</code> instead from the Scope tab; it then disappears from the program page but stays on existing reports.</p>
+  {% else %}
+  <h2 class="h5">Delete asset <code>{{ asset.identifier }}</code>?</h2>
+  <p>The asset is removed from this draft program.</p>
+  {% endif %}
+  {% if program.is_draft %}
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete asset</button>
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'programs:edit_scope' program.slug %}">Cancel</a>
+  </form>
+  {% endif %}
+</div></div>
+{% endblock %}

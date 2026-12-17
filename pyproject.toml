@@ -1,0 +1,27 @@
+[project]
+name = "bug-bounty-platform"
+version = "0.0.0"
+description = "Local Django MVP of a public bug bounty marketplace."
+requires-python = ">=3.14,<3.15"
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+extend-exclude = [".venv", "static", "staticfiles", "*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*.py" = ["S101", "S105", "S106", "S107"]
+"**/tests.py" = ["S101", "S105", "S106", "S107"]
+
+[tool.coverage.run]
+branch = true
+source = ["accounts", "audit", "core", "config", "organizations", "programs", "reports", "dashboards", "platform_admin"]
+omit = ["*/migrations/*", "*/tests/*", "*/tests.py","config/asgi.py", "config/wsgi.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

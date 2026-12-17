@@ -1,0 +1,16 @@
+{% load journey %}{# Feature F09: CSS only, under one second, announced politely, motion only when allowed. #}
+<div class="journey-celebration is-{{ celebration }}" role="status">
+  {% if celebration != "off" %}
+  <div class="journey-celebration-stamps" aria-hidden="true">
+    {% for state in result.new_milestones %}<img class="journey-stamp-press" src="{{ state.milestone.art|milestone_art }}" alt="" width="88" height="88">{% empty %}<img class="journey-stamp-press" src="{{ 'stamp-'|add:case.chapter|milestone_art }}" alt="" width="88" height="88">{% endfor %}
+  </div>
+  {% endif %}
+  <div>
+    <p class="h5 mb-1">Case complete: {{ case.title }}</p>
+    {% if result.new_milestones %}
+    <p class="mb-0">You earned {% for state in result.new_milestones %}<strong>{{ state.milestone.title }}</strong>{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}. It is in your <a href="{% url 'journey:milestones' %}">private milestone collection</a>.</p>
+    {% else %}
+    <p class="mb-0">Recorded privately in your Field Guide.</p>
+    {% endif %}
+  </div>
+</div>

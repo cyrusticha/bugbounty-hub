@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load money %}
+{% block title %}{{ program.title }} · Rewards · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row"><div class="col-lg-9">
+  <p class="text-body-secondary small">Reward ranges are optional: leave a severity empty for no listed range. Amounts are records only; the platform does not move money. USD and EUR allow cents; XAF allows whole francs only.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "includes/form_field.html" with field=form.reward_currency %}
+    <fieldset class="mb-3">
+      <legend class="h6">Reward ranges</legend>
+      {% for value, label, low, high in form.severities %}
+      <div class="row g-2 align-items-start mb-2">
+        <div class="col-sm-3 pt-sm-2 fw-semibold">{{ label }}</div>
+        <div class="col-sm-4">{% include "includes/form_field.html" with field=low %}</div>
+        <div class="col-sm-4">{% include "includes/form_field.html" with field=high %}</div>
+      </div>
+      {% endfor %}
+    </fieldset>
+    {% include "includes/form_field.html" with field=form.reward_terms %}
+    {% if editable %}<button type="submit" class="btn btn-primary">Save rewards</button>{% endif %}
+  </form>
+  {% if tiers %}
+  <h2 class="h6 mt-4">Saved ranges</h2>
+  <ul class="list-unstyled small">
+    {% for tier in tiers %}
+    <li>{{ tier.get_severity_display }}: {{ tier.min_amount_minor|money:tier.currency }} – {{ tier.max_amount_minor|money:tier.currency }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Reset practice · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6 form-panel">
+  <h1 class="h3">Reset my practice</h1>
+  <p>This permanently deletes your Practice Journey progress: {{ overview.done }} completed case{{ overview.done|pluralize }} and the milestones that came from {{ overview.done|pluralize:"it,them" }}. Your settings are kept. Your reports, programs and everything else on the platform are not affected.</p>
+  <p class="small text-body-secondary">The reset itself is recorded in the platform's audit log.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "programs/manage/_field.html" with field=form.confirm %}
+    <button type="submit" class="btn btn-danger">Delete my practice progress</button>
+    <a class="btn btn-link" href="{% url 'journey:settings' %}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

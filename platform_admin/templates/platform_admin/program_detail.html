@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small mb-1"><a href="{% url 'platform_admin:programs' %}">Programs</a></p>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">{{ program.title }}</h1>
+  {% include "programs/_status_badge.html" %}
+  {% if program.is_suspended %}<span class="badge text-bg-danger">Suspended</span>{% endif %}
+</div>
+<p class="small text-body-secondary"><a href="{% url 'platform_admin:organization' program.organization.pk %}">{{ program.organization.name }}</a> · created by {{ program.created_by.display_name }} · revision {{ program.current_revision }} · {{ report_count }} submitted report{{ report_count|pluralize }}</p>
+{% if program.is_suspended %}<div class="alert alert-danger" role="status"><strong>Suspension reason:</strong> {{ program.suspended_reason|linebreaksbr }}</div>{% endif %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <p>{{ program.summary }}</p>
+    <h2 class="h5">Scope</h2>
+    <ul class="small">{% for asset in assets %}<li><code>{{ asset.identifier }}</code> · {{ asset.get_asset_type_display }} · {% if asset.is_retired %}retired{% elif asset.in_scope %}in scope{% else %}out of scope{% endif %}</li>{% empty %}<li>No assets.</li>{% endfor %}</ul>
+    <h2 class="h5">Revisions</h2>
+    <ul class="small list-unstyled">{% for revision in revisions %}<li>Revision {{ revision.number }} · {{ revision.created_at|date:"j M Y, H:i" }}</li>{% empty %}<li class="text-body-secondary">Not published yet.</li>{% endfor %}</ul>
+  </div>
+  <aside class="col-lg-5">
+    {% if program.is_suspended %}
+    <form method="post">{% csrf_token %}<button type="submit" name="action" value="restore" class="btn btn-success">Restore program</button></form>
+    {% else %}
+    <section class="card"><div class="card-body">
+      <h2 class="h5 card-title">Suspend program</h2>
+      <p class="small">Hides it from the directory and its public page and blocks new reports until restored. The owner sees the reason.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="suspend">
+        {% include "includes/form_field.html" with field=reason_form.reason %}
+        <button type="submit" class="btn btn-danger">Suspend</button>
+      </form>
+    </div></section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

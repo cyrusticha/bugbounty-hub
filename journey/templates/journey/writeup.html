@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ writeup.title }} · Write-up challenge · BugBounty Hub{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="small mb-2">
+  <a href="{% url 'journey:home' %}">Practice Journey</a> <span aria-hidden="true">›</span>
+  <a href="{% url 'journey:home' %}#writeups-heading">Write-up challenges</a> <span aria-hidden="true">›</span>
+  <span aria-current="page">{{ writeup.title }}</span>
+</nav>
+<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ writeup.title }}</h1>
+    <p class="text-body-secondary mb-0">{{ writeup.summary }}</p>
+  </div>
+  {% if status == "completed" %}<span class="badge text-bg-success">Completed {{ completed_at|date:"j M Y" }}</span>
+  {% elif status == "updated" %}<span class="badge text-bg-info">Updated since you completed it</span>{% endif %}
+</div>
+
+{% if result and result.newly_completed %}
+<div class="journey-celebration is-{{ celebration }}" role="status">
+  <div>
+    <p class="h5 mb-1">Write-up complete: {{ writeup.title }}</p>
+    <p class="mb-0">Every criterion looks good. Compare your version with the model write-up below. Recorded privately in your Field Guide.</p>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <aside class="journey-brief sticky-aside" aria-labelledby="brief-heading">
+      <p class="journey-brief-label">Case file · practice only</p>
+      <h2 class="h6 mb-1" id="brief-heading">{{ writeup.program }}</h2>
+      <p class="small text-body-secondary mb-3">{{ writeup.organisation }}</p>
+      <h3 class="journey-brief-heading">In scope</h3>
+      <ul class="journey-brief-list">{% for item in writeup.in_scope %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% if writeup.out_of_scope %}
+      <h3 class="journey-brief-heading">Out of scope</h3>
+      <ul class="journey-brief-list is-out">{% for item in writeup.out_of_scope %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h3 class="journey-brief-heading">Rules</h3>
+      <ul class="journey-brief-list">{% for item in writeup.rules %}<li>{{ item }}</li>{% endfor %}</ul>
+      <h3 class="journey-brief-heading">What you found</h3>
+      <p class="small mb-0">{{ writeup.finding|linebreaksbr }}</p>
+    </aside>
+  </div>
+
+  <div class="col-lg-7">
+    <section class="content-section" aria-labelledby="task-heading">
+      <h2 class="h5" id="task-heading">Your task</h2>
+      <p class="mb-0">Write the report the organisation will read. There is nothing to test: everything you need is in the case file. Your text is checked for clarity, evidence, impact, scope and remediation, and is never stored or shown to anyone.</p>
+    </section>
+
+    {% if result %}
+    <section class="content-section writeup-review" aria-labelledby="review-heading" tabindex="-1" data-journey-result>
+      <h2 class="h5" id="review-heading">Feedback</h2>
+      <ul class="writeup-criteria">
+        {% for criterion in result.criteria %}
+        <li class="{% if criterion.ok %}is-ok{% else %}is-hint{% endif %}"><span class="writeup-criteria-mark" aria-hidden="true">{% if criterion.ok %}✓{% else %}•{% endif %}</span> <strong>{{ criterion.label }}</strong>: {% if criterion.ok %}looks good{% else %}worth another look ({{ criterion.hints|length }} note{{ criterion.hints|length|pluralize }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="small text-body-secondary mb-0">These checks look for key ideas; they can't judge writing fully. Read the notes beside each section, revise and check again. There is no limit on tries.</p>
+    </section>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% for field, notes in fields %}
+      <div class="content-section writeup-section{% if notes %} has-hints{% endif %}">
+        <label class="form-label h6" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="form-text mt-0 mb-2" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>
+        {{ field }}
+        {% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        {% if notes %}
+        <ul class="writeup-hints" aria-label="Notes on {{ field.label }}">
+          {% for label, note in notes %}<li><strong>{{ label }}:</strong> {{ note.text }} <span class="text-body-secondary">{{ note.why }}</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <button type="submit" class="btn btn-primary">Check my write-up</button>
+        <span class="small text-body-secondary">Unlimited tries. Your text is never stored.</span>
+      </div>
+    </form>
+
+    {% if show_model %}
+    <section class="content-section journey-takeaway" aria-labelledby="model-heading">
+      <h2 class="h5" id="model-heading">Model write-up</h2>
+      <p class="small text-body-secondary">One good way to write it, not the only one.</p>
+      <dl class="writeup-model">
+        {% for label, text in writeup.model_sections %}<dt>{{ label }}</dt><dd>{{ text|linebreaksbr }}</dd>{% endfor %}
+      </dl>
+      <h3 class="h6">Field note</h3>
+      <p>{{ writeup.takeaway }}</p>
+      <h3 class="h6">Check your own write-up</h3>
+      <ul class="small mb-0">{% for item in rubric %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <nav class="journey-pager" aria-label="Other write-up challenges">
+      {% if next_writeup %}<a href="{% url 'journey:writeup' next_writeup.key %}">Next: {{ next_writeup.title }} →</a>{% else %}<span></span>{% endif %}
+      <a href="{% url 'journey:home' %}">Back to the map</a>
+    </nav>
+  </div>
+</div>
+{% endblock %}

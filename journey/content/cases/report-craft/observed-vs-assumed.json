@@ -1,0 +1,72 @@
+{
+  "key": "report-craft/observed-vs-assumed",
+  "chapter": "report-craft",
+  "order": 1,
+  "version": 1,
+  "status": "published",
+  "title": "Observed versus assumed",
+  "summary": "Your report is only as strong as its most confident claim.",
+  "organisation": "Orchard Lane Grocers (fictional)",
+  "brief": {
+    "program": "Orchard Lane online orders program",
+    "in_scope": [
+      "orders.orchardlane.example: online orders and receipts"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only accounts you register yourself."
+    ]
+  },
+  "situation": "Signed in as your test account A, you change the order number on the receipt page and see a receipt from your test account B. You suspect, but haven't checked, that the refunds page has the same flaw. You also wonder whether real customers' payment cards are exposed. The receipts you saw show only the last four digits of a card.",
+  "questions": [
+    {
+      "id": "summary",
+      "prompt": "Which summary is best?",
+      "options": [
+        {
+          "id": "critical",
+          "text": "“Critical: every customer's payment card is exposed across the whole site.”",
+          "correct": false,
+          "explanation": "You saw neither “every customer” nor “payment cards”. Overclaiming makes triage doubt the parts that are true."
+        },
+        {
+          "id": "precise",
+          "text": "“The receipt page shows any order's receipt when the order number is changed. Confirmed between two test accounts I own. Not yet checked: the refunds page.”",
+          "correct": true,
+          "explanation": "It says what you saw, how you know, and what you haven't checked. Triage can trust every word of it."
+        },
+        {
+          "id": "vague",
+          "text": "“Access problem somewhere. Probably everywhere.”",
+          "correct": false,
+          "explanation": "This is too vague to act on, and “probably everywhere” is a guess presented as a finding."
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "prompt": "How should the report describe the payment card details?",
+      "options": [
+        {
+          "id": "assume-full",
+          "text": "Say full card numbers are exposed, because receipts usually show them.",
+          "correct": false,
+          "explanation": "You saw only the last four digits. A claim based on what's “usual” isn't evidence."
+        },
+        {
+          "id": "exactly",
+          "text": "Say what the receipt actually shows, such as the last four digits, and nothing more.",
+          "correct": true,
+          "explanation": "Precise wording lets the team judge the impact correctly. That impact is still real: names, orders and partial card numbers."
+        },
+        {
+          "id": "leave-it-vague",
+          "text": "Leave the wording vague, because it might lead to a higher severity.",
+          "correct": false,
+          "explanation": "Using vague wording to get a higher severity is severity inflation. Many programs treat it as misconduct."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Label what you observed, and say clearly what you haven't checked. Precise reports get trusted, and their true impact still counts."
+}

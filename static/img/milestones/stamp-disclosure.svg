@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Disclosure Stewardship stamp">
+<circle cx="60" cy="60" r="54" fill="#9a3412"/>
+<circle cx="60" cy="60" r="47" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="60" cy="60" r="38" fill="#f59e0b" opacity="0.35"/>
+<path d="M60 36l20 7v14c0 13-8.5 22-20 27-11.5-5-20-14-20-27V43z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M51 60l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

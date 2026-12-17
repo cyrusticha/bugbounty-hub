@@ -1,0 +1,19 @@
+{# Submitted report content. Everything is escaped plain text (FR-REPORT-10). #}
+<div class="content-section">
+<dl class="row small mb-3">
+  <dt class="col-sm-4">Program</dt><dd class="col-sm-8">{{ report.program.title }}{% if report.program_revision %} · revision {{ report.program_revision.number }}{% endif %}</dd>
+  <dt class="col-sm-4">Affected asset</dt><dd class="col-sm-8"><code>{{ report.asset_identifier_snapshot }}</code> ({{ report.asset_type_snapshot }}){% if report.asset_notes_snapshot %}: {{ report.asset_notes_snapshot }}{% endif %}</dd>
+  <dt class="col-sm-4">Affected URL or endpoint</dt><dd class="col-sm-8"><code>{{ report.affected_location }}</code></dd>
+  <dt class="col-sm-4">Category</dt><dd class="col-sm-8">{{ report.category.name }}{% if report.category.cwe_ids %} ({{ report.category.cwe_ids }}){% endif %}</dd>
+  <dt class="col-sm-4">Suggested severity</dt><dd class="col-sm-8">{{ report.get_suggested_severity_display }}</dd>
+  <dt class="col-sm-4">Final severity</dt><dd class="col-sm-8">{% if report.final_severity %}<strong>{{ report.get_final_severity_display }}</strong>{% if report.severity_reason %}: {{ report.severity_reason }}{% endif %}{% else %}Not set yet{% endif %}</dd>
+  {% if report.duplicate_of %}<dt class="col-sm-4">Duplicate of</dt><dd class="col-sm-8">{{ report.duplicate_of.reference }}</dd>{% endif %}
+  <dt class="col-sm-4">Submitted</dt><dd class="col-sm-8">{{ report.submitted_at|date:"j M Y, H:i" }}</dd>
+</dl>
+<section class="mb-3"><h3 class="h6">Summary</h3><p class="text-break">{{ report.summary|linebreaksbr }}</p></section>
+<section class="mb-3"><h3 class="h6">Steps to reproduce</h3><p class="text-break">{{ report.steps_to_reproduce|linebreaksbr }}</p></section>
+<section class="mb-3"><h3 class="h6">Expected versus actual behavior</h3><p class="text-break">{{ report.expected_vs_actual|linebreaksbr }}</p></section>
+<section class="mb-3"><h3 class="h6">Impact</h3><p class="text-break">{{ report.impact|linebreaksbr }}</p></section>
+<section class="mb-3"><h3 class="h6">Proof of concept</h3><pre class="bg-body-tertiary border rounded p-2 small text-wrap text-break">{{ report.proof_of_concept }}</pre></section>
+{% if report.remediation %}<section class="mb-3"><h3 class="h6">Suggested remediation</h3><p class="text-break">{{ report.remediation|linebreaksbr }}</p></section>{% endif %}
+</div>

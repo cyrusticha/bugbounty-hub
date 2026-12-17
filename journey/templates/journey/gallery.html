@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}Milestones · Practice Journey · BugBounty Hub{% endblock %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="small mb-2"><a href="{% url 'journey:home' %}">Practice Journey</a> <span aria-hidden="true">›</span> <span aria-current="page">Milestones</span></nav>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Your milestones</h1>
+    <p class="text-body-secondary mb-0">A private collection: only you can see it. {{ overview.earned|length }} of {{ overview.milestones|length }} earned.</p>
+  </div>
+</div>
+
+{% if not overview.milestones %}
+<div class="content-section text-center py-5"><p class="mb-0 text-body-secondary">Milestones appear here once practice cases are published.</p></div>
+{% else %}
+<p class="small text-body-secondary">Pin up to {{ max_pinned }} goals to see their progress on your dashboard and the Journey map.</p>
+{% for group in groups %}
+<section class="mb-4" aria-labelledby="group-{{ group.kind }}">
+  <h2 class="h5" id="group-{{ group.kind }}">{{ group.title }}</h2>
+  <ul class="journey-gallery">
+    {% for state in group.items %}
+    <li class="journey-medal{% if state.earned %} is-earned{% else %} is-locked{% endif %} is-{{ group.kind }}">
+      <img src="{{ state.milestone.art|milestone_art }}" alt="" width="{% if group.kind == 'stamp' %}64{% else %}88{% endif %}" height="{% if group.kind == 'stamp' %}64{% else %}88{% endif %}">
+      <p class="journey-medal-title">{{ state.milestone.title }}</p>
+      <p class="journey-medal-text">{{ state.milestone.description }}</p>
+      {% if state.earned %}
+      <p class="journey-medal-meta text-success">Earned {{ state.earned_at|date:"j M Y" }}{% if state.milestone.is_retired %} · retired{% endif %}</p>
+      {% else %}
+      <progress class="journey-progress" max="{{ state.total }}" value="{{ state.done }}" aria-label="{{ state.milestone.title }}: {{ state.done }} of {{ state.total }}"></progress>
+      <p class="journey-medal-meta">{{ state.done }} of {{ state.total }}</p>
+      {% endif %}
+      {% if not state.milestone.is_retired %}
+      <form method="post" class="mt-auto">
+        {% csrf_token %}
+        <input type="hidden" name="milestone" value="{{ state.milestone.key }}">
+        {% if state.milestone.key in pinned_keys %}
+        <button type="submit" name="action" value="unpin" class="btn btn-sm btn-outline-secondary" aria-label="Unpin {{ state.milestone.title }}">Pinned · unpin</button>
+        {% elif not state.earned %}
+        <button type="submit" name="action" value="pin" class="btn btn-sm btn-outline-primary" aria-label="Pin {{ state.milestone.title }} as a goal">Pin as goal</button>
+        {% endif %}
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endif %}
+
+<section class="content-section" aria-labelledby="history-heading">
+  <h2 class="h5" id="history-heading">History</h2>
+  {% if history %}
+  <ol class="journey-history">
+    {% for when, kind, text in history %}<li class="is-{{ kind }}"><span class="small text-body-secondary">{{ when|date:"j M Y, H:i" }}</span> {{ text }}</li>{% endfor %}
+  </ol>
+  {% else %}<p class="small text-body-secondary mb-0">Nothing yet. Complete a case to start your history.</p>{% endif %}
+</section>
+{% endblock %}

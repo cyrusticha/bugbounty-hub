@@ -1,0 +1,62 @@
+{
+  "key": "scope/beta",
+  "chapter": "scope",
+  "order": 2,
+  "version": 1,
+  "status": "published",
+  "title": "Beta",
+  "summary": "Summary of Beta.",
+  "organisation": "Test Org (fictional)",
+  "brief": {
+    "program": "Test program",
+    "in_scope": [
+      "app.test-org.example"
+    ],
+    "out_of_scope": [
+      "other.test-org.example"
+    ],
+    "rules": [
+      "Rule one."
+    ]
+  },
+  "situation": "Situation for Beta.",
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Question 1?",
+      "options": [
+        {
+          "id": "right",
+          "text": "Right answer",
+          "correct": true,
+          "explanation": "Explanation for Right answer."
+        },
+        {
+          "id": "wrong",
+          "text": "Wrong answer",
+          "correct": false,
+          "explanation": "Explanation for Wrong answer."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "Question 2?",
+      "options": [
+        {
+          "id": "right",
+          "text": "Right answer",
+          "correct": true,
+          "explanation": "Explanation for Right answer."
+        },
+        {
+          "id": "wrong",
+          "text": "Wrong answer",
+          "correct": false,
+          "explanation": "Explanation for Wrong answer."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Takeaway for Beta."
+}

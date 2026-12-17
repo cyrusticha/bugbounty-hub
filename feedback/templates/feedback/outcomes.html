@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}Your report outcomes, explained · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small text-body-secondary mb-1"><a href="{% url 'reports:mine' %}">My reports</a></p>
+<h1 class="h3">Your report outcomes, explained</h1>
+<p class="text-body-secondary">Each reviewed report, what its outcome usually means and the team's own reason. Only you can see this page. There are no scores, totals or rankings here: every outcome is a chance to learn something, and the organization's decision on each report stands.</p>
+{% for outcome, practice in entries %}
+<article class="content-section outcome-entry" aria-labelledby="outcome-{{ forloop.counter }}">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+    <h2 class="h6 mb-0" id="outcome-{{ forloop.counter }}"><a href="{% url 'reports:detail' outcome.report.reference %}">{{ outcome.report.reference }}</a>: {{ outcome.report.title }}</h2>
+    {% include "reports/_status_badge.html" with report=outcome.report %}
+  </div>
+  <p class="small text-body-secondary mb-2">{{ outcome.report.program.title }} · {{ outcome.decided_at|date:"j M Y" }}</p>
+  <p class="mb-2"><strong>What this usually means:</strong> {{ outcome.explanation }}</p>
+  {% if outcome.reason %}<p class="mb-2"><strong>The team's reason:</strong> {{ outcome.reason|linebreaksbr }}</p>{% endif %}
+  {% if outcome.severity_differs %}<p class="small mb-2">You suggested {{ outcome.report.get_suggested_severity_display }}; the program set {{ outcome.report.get_final_severity_display }}. The program's severity guidance decides the final rating.</p>{% endif %}
+  {% if practice %}<p class="small mb-0">Related practice: <a href="{{ practice|case_url }}">{{ practice.title }}</a></p>{% endif %}
+</article>
+{% empty %}
+<div class="empty-state"><p class="mb-0">No reviewed reports yet. When a team decides on one of your reports, it appears here with an explanation.</p></div>
+{% endfor %}
+{% endblock %}

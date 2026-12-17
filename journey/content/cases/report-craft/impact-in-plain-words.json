@@ -1,0 +1,98 @@
+{
+  "key": "report-craft/impact-in-plain-words",
+  "chapter": "report-craft",
+  "order": 4,
+  "version": 1,
+  "status": "published",
+  "title": "Impact in plain words",
+  "summary": "Who could do what to whom, and what limits it.",
+  "organisation": "Summit Fitness Clubs (fictional)",
+  "brief": {
+    "program": "Summit members app program",
+    "in_scope": [
+      "app.summitfitness.example: class bookings and member profiles"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only accounts you register yourself.",
+      "Don't cancel or change real members' bookings.",
+      "Severity guide: Low means a minor nuisance to one member. Medium means members can disrupt other members' bookings or settings without seeing personal data. High means personal or payment data is exposed or changed."
+    ]
+  },
+  "situation": "Any signed-in member can cancel another member's class booking if they know its booking number. Booking numbers go up by one each time. You showed this by cancelling one test account's booking from a second test account. The cancel request returns no personal details.",
+  "questions": [
+    {
+      "id": "impact",
+      "prompt": "Which impact statement is best?",
+      "options": [
+        {
+          "id": "dramatic",
+          "text": "“Severe business impact. Total compromise of the platform.”",
+          "correct": false,
+          "explanation": "Dramatic wording without specifics gives the team nothing to weigh, and it isn't true here."
+        },
+        {
+          "id": "plain",
+          "text": "“Any signed-in member could cancel other members' class bookings by trying booking numbers in order. They could not see personal details or payment data. Members could lose places in full classes.”",
+          "correct": true,
+          "explanation": "It says who could do it, what they could do and to whom, and where the limits are. That's what makes impact believable."
+        },
+        {
+          "id": "one-word",
+          "text": "“Bad.”",
+          "correct": false,
+          "explanation": "The team needs to understand the consequence. One word can't carry it."
+        }
+      ]
+    },
+    {
+      "id": "severity",
+      "prompt": "What severity do you suggest?",
+      "options": [
+        {
+          "id": "critical",
+          "text": "Critical: a high rating makes sure it gets attention.",
+          "correct": false,
+          "explanation": "Nothing here exposes personal or payment data, so Critical overstates it. Inflating severity damages trust, and major platforms now treat it as a conduct problem."
+        },
+        {
+          "id": "medium",
+          "text": "Medium, with a short reason: it is easy to exploit, the realistic harm is lost class places, and the program's guide puts disruption without data exposure at Medium.",
+          "correct": true,
+          "explanation": "This weighs how easily it can be exploited, what harm is realistic, and the program's own severity guide. The program still sets the final rating."
+        },
+        {
+          "id": "none",
+          "text": "Never suggest a severity: it isn't your job.",
+          "correct": false,
+          "explanation": "A reasoned suggestion helps triage, especially when it explains the reasoning. Keep it honest, and accept that the program decides."
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "prompt": "Which facts should shape a suggested severity?",
+      "options": [
+        {
+          "id": "sound",
+          "text": "How alarming the type of vulnerability sounds.",
+          "correct": false,
+          "explanation": "The same type of flaw can be trivial in one place and serious in another. A label is not an impact."
+        },
+        {
+          "id": "three-things",
+          "text": "How easily it can be exploited, the realistic impact on real people, and the program's own severity guidance.",
+          "correct": true,
+          "explanation": "Exploitability asks who can do it and how easily: here, any member, by trying numbers in order. Realistic impact asks what actually happens, not the worst you can imagine. The program's guide tells you how it ranks those outcomes."
+        },
+        {
+          "id": "reward",
+          "text": "The reward you hope to receive.",
+          "correct": false,
+          "explanation": "Choosing severity to raise a reward is severity inflation. Programs notice, and it costs you trust."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Describe impact as who could do what to whom, and what limits it. Base your suggested severity on exploitability, realistic impact and the program's severity guide, and say why."
+}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}Practice Journey · BugBounty Hub{% endblock %}
+{% block content %}
+<section class="journey-hero mb-4" aria-labelledby="journey-title">
+  <div class="journey-hero-text">
+    <p class="hero-eyebrow mb-2">Your Field Guide</p>
+    <h1 class="h2 mb-2" id="journey-title">Practice Journey</h1>
+    <p class="mb-3">Short, private practice cases about working safely and writing reports people can act on. Every case uses fictional organisations. Take them in any order, retry as often as you like, and nothing here is ever shown to anyone else.</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% if overview.next_case %}
+      <a class="btn btn-light" href="{{ overview.next_case.case|case_url }}">{% if overview.done %}Continue: {% else %}Start: {% endif %}{{ overview.next_case.case.title }}</a>
+      {% endif %}
+      <a class="btn btn-link" href="{% url 'journey:milestones' %}">Milestones and history</a>
+      <a class="btn btn-link" href="{% url 'journey:settings' %}">Settings</a>
+    </div>
+  </div>
+  {% if overview.total %}
+  <div class="journey-ring" role="img" aria-label="{{ overview.done }} of {{ overview.total }} cases completed">
+    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <circle class="journey-ring-track" cx="60" cy="60" r="50" pathLength="100"></circle>
+      <circle class="journey-ring-value" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="{{ overview.percent }} 100" transform="rotate(-90 60 60)"></circle>
+    </svg>
+    <div class="journey-ring-label"><span class="h3 mb-0">{{ overview.done }}</span><span class="small">of {{ overview.total }}</span></div>
+  </div>
+  {% endif %}
+</section>
+
+{% if not overview.chapters %}
+<div class="content-section text-center py-5">
+  <h2 class="h5">No practice cases are published yet</h2>
+  <p class="text-body-secondary mb-0">Cases appear here once they have been reviewed and published. Check back soon.</p>
+</div>
+{% else %}
+
+{% if overview.pinned %}
+<section class="content-section" aria-labelledby="goals-heading">
+  <div class="section-title"><h2 class="h5 mb-0" id="goals-heading">Your goals</h2><a class="small" href="{% url 'journey:milestones' %}">Change goals</a></div>
+  <ul class="journey-goal-list">
+    {% for state in overview.pinned %}{% include "journey/_goal.html" %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<ol class="journey-trail" aria-label="Chapters">
+  {% for item in overview.chapters %}
+  <li class="journey-chapter{% if item.done == item.cases|length %} is-complete{% endif %}">
+    <section aria-labelledby="chapter-{{ item.chapter.key }}">
+      <header class="journey-chapter-header">
+        <img class="journey-chapter-art" src="{{ item.chapter.art|milestone_art }}" alt="" width="56" height="56">
+        <div class="flex-grow-1">
+          <p class="small text-body-secondary mb-0">Chapter {{ forloop.counter }} · {{ item.chapter.story_title }}</p>
+          <h2 class="h5 mb-1" id="chapter-{{ item.chapter.key }}">{{ item.chapter.title }}</h2>
+          <p class="small mb-0">{{ item.chapter.summary }}</p>
+        </div>
+        <p class="journey-chapter-count small mb-0"><strong>{{ item.done }}</strong> of {{ item.cases|length }}</p>
+      </header>
+      <ol class="journey-waypoints">
+        {% for state in item.cases %}
+        <li class="journey-waypoint is-{{ state.status }}">
+          <a href="{{ state.case|case_url }}">
+            <span class="journey-waypoint-mark" aria-hidden="true">{% if state.is_done %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
+            <span class="journey-waypoint-text">
+              <span class="journey-waypoint-title">{{ state.case.title }}</span>
+              <span class="journey-waypoint-summary">{{ state.case.summary }}</span>
+            </span>
+            <span class="journey-waypoint-status">
+              {% if state.status == "completed" %}<span class="badge text-bg-success">Completed</span>
+              {% elif state.status == "updated" %}<span class="badge text-bg-info" title="You completed an earlier version. This one has been updated.">Updated</span>
+              {% elif state.status == "started" %}<span class="badge text-bg-warning">In progress</span>
+              {% else %}<span class="visually-hidden">Not started</span>{% endif %}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </li>
+  {% endfor %}
+</ol>
+{% if writeup_states %}
+<section class="content-section mt-4" aria-labelledby="writeups-heading">
+  <div class="section-title"><h2 class="h5 mb-0" id="writeups-heading">Write-up challenges</h2></div>
+  <p class="small">Practise writing the report itself. Each challenge gives you a fictional finding; you write it up and get feedback on clarity, evidence, impact, scope and remediation. Nothing to test, unlimited tries, and your text is never stored.</p>
+  <ol class="journey-waypoints">
+    {% for writeup, status, completed_at in writeup_states %}
+    <li class="journey-waypoint is-{{ status }}">
+      <a href="{% url 'journey:writeup' writeup.key %}">
+        <span class="journey-waypoint-mark" aria-hidden="true">{% if status == "completed" or status == "updated" %}✓{% else %}W{{ forloop.counter }}{% endif %}</span>
+        <span class="journey-waypoint-text">
+          <span class="journey-waypoint-title">{{ writeup.title }}</span>
+          <span class="journey-waypoint-summary">{{ writeup.summary }}</span>
+        </span>
+        <span class="journey-waypoint-status">
+          {% if status == "completed" %}<span class="badge text-bg-success">Completed</span>
+          {% elif status == "updated" %}<span class="badge text-bg-info">Updated</span>
+          {% elif status == "started" %}<span class="badge text-bg-warning">In progress</span>
+          {% else %}<span class="visually-hidden">Not started</span>{% endif %}
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+<p class="small text-body-secondary mt-3">The order is only a suggestion: every case is open. Cases describe fictional organisations and hosts under the reserved <code>.example</code> domain. Real testing is only ever allowed on a program's listed in-scope assets.</p>
+{% endif %}
+{% endblock %}

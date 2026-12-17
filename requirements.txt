@@ -1,0 +1,18 @@
+# Runtime dependencies, pinned exactly (verified on PyPI on 13 December 2026).
+# Re-check for newer patch releases before upgrading, then run pip-audit.
+
+# Direct dependencies
+Django==5.2.20
+django-csp==4.0
+argon2-cffi==25.1.0
+python-dotenv==1.2.4
+django-axes==9.1.0
+
+# Installed by the packages above (pinned so every setup is identical)
+argon2-cffi-bindings==26.2.0
+asgiref==3.13.0
+cffi==2.1.1
+packaging==26.4
+pycparser==3.12
+sqlparse==0.6.1
+tzdata==2026.6

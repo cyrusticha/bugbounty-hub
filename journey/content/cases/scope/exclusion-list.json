@@ -1,0 +1,100 @@
+{
+  "key": "scope/exclusion-list",
+  "chapter": "scope",
+  "order": 2,
+  "version": 1,
+  "status": "published",
+  "title": "The exclusion list",
+  "summary": "Two findings: one the program has excluded, one it hasn't.",
+  "organisation": "Pinecrest Transit (fictional)",
+  "brief": {
+    "program": "Pinecrest Transit rider app program",
+    "in_scope": [
+      "app.pinecrest.example: the rider web app",
+      "api.pinecrest.example: the rider API"
+    ],
+    "out_of_scope": [
+      "pay.pinecrest.example: run by an outside payment company"
+    ],
+    "rules": [
+      "Excluded findings: missing security headers with no demonstrated impact; missing rate limits on pages that are not sign-in pages; scripting issues that can only affect your own account.",
+      "Never look at other riders' data beyond the minimum needed to show a problem exists."
+    ]
+  },
+  "situation": "You notice two things. First, the sign-in page doesn't send an optional security header. Second, the trip-history API returns a rider's trips for any rider number you put in the request. You saw this by switching between two test accounts you registered.",
+  "questions": [
+    {
+      "id": "header",
+      "prompt": "What should you do about the missing header?",
+      "options": [
+        {
+          "id": "high",
+          "text": "Report it as high severity: missing headers are always risky.",
+          "correct": false,
+          "explanation": "The program lists this exact case as excluded. Reporting it anyway costs the team time and won't be accepted."
+        },
+        {
+          "id": "excluded",
+          "text": "Leave it out, unless you can show a real impact that the exclusion doesn't cover.",
+          "correct": true,
+          "explanation": "Exclusions tell you what the program has already decided not to act on. Respecting them keeps your reports focused and credible."
+        },
+        {
+          "id": "every-page",
+          "text": "Report it once for every page where it's missing.",
+          "correct": false,
+          "explanation": "That multiplies an excluded finding. It looks like padding and damages your standing with the program."
+        }
+      ]
+    },
+    {
+      "id": "trips",
+      "prompt": "Is the trip-history problem excluded?",
+      "options": [
+        {
+          "id": "rate-limit",
+          "text": "Yes. It's a rate-limiting issue.",
+          "correct": false,
+          "explanation": "This isn't about how many requests you can send. One request shows data that belongs to someone else, which is an access-control problem."
+        },
+        {
+          "id": "report",
+          "text": "No. It's in scope and not excluded, so report it. You confirmed it using only your own test accounts.",
+          "correct": true,
+          "explanation": "The exclusion list doesn't mention it, and you showed it without touching real riders' data. That's exactly the kind of report the program wants."
+        },
+        {
+          "id": "prove-scale",
+          "text": "It's only reportable after you show how many real riders are affected.",
+          "correct": false,
+          "explanation": "Collecting real riders' trips would break the program's rules and harm real people. Two test accounts are enough to show the problem."
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "prompt": "What does an exclusion mean for you?",
+      "options": [
+        {
+          "id": "respect",
+          "text": "The program has decided not to accept those findings. Respect that, even if you disagree.",
+          "correct": true,
+          "explanation": "If you think an exclusion hides a real risk, you can say so politely through the program's channels. But don't submit excluded findings."
+        },
+        {
+          "id": "suggestion",
+          "text": "It's a suggestion. Submit those findings anyway and let triage decide.",
+          "correct": false,
+          "explanation": "Exclusions are part of the program's terms. Ignoring them wastes triage time and can count against you."
+        },
+        {
+          "id": "dig-deeper",
+          "text": "It's a hint about where weaknesses are, so test those areas harder.",
+          "correct": false,
+          "explanation": "An exclusion is a statement about what the program accepts, not a map of weak spots."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Read the exclusion list before you start. If a finding is excluded, leave it out. If it isn't, report it, showing it with your own accounts only."
+}

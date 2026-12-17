@@ -1,0 +1,97 @@
+{
+  "key": "report-craft/just-enough-evidence",
+  "chapter": "report-craft",
+  "order": 3,
+  "version": 1,
+  "status": "published",
+  "title": "Just enough evidence",
+  "summary": "Prove the problem without spreading anyone's data, or your own secrets.",
+  "organisation": "Riverside Rentals (fictional)",
+  "brief": {
+    "program": "Riverside tenant portal program",
+    "in_scope": [
+      "tenants.riverside.example: tenant portal and documents"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Don't include other people's personal data in reports.",
+      "Use only accounts you register yourself."
+    ]
+  },
+  "situation": "As your test tenant, you can download any tenant's lease by changing a number in the download link. You downloaded your second test account's lease, and, before you realised what was happening, one real tenant's lease. Your proof involves a web request that contains your session cookie.",
+  "questions": [
+    {
+      "id": "evidence",
+      "prompt": "Which evidence do you include?",
+      "options": [
+        {
+          "id": "full-lease",
+          "text": "The real tenant's full lease, so the impact is clear.",
+          "correct": false,
+          "explanation": "That puts a stranger's private document into a report. Describe it instead: “a lease with name, address and rent amount”."
+        },
+        {
+          "id": "own-accounts",
+          "text": "The request and response for your own second test account, plus a description of the real lease with its personal details removed.",
+          "correct": true,
+          "explanation": "Your own accounts prove the problem. The description shows the real-world impact without spreading anyone's data."
+        },
+        {
+          "id": "many",
+          "text": "Fifty leases, to show how many tenants are affected.",
+          "correct": false,
+          "explanation": "Collecting more data causes more harm and proves nothing extra. One clean demonstration is enough."
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "prompt": "What do you do with the real tenant's lease you downloaded?",
+      "options": [
+        {
+          "id": "keep",
+          "text": "Keep it until the issue is fixed.",
+          "correct": false,
+          "explanation": "Keeping it means you're holding a stranger's personal data with no reason to."
+        },
+        {
+          "id": "delete-and-say",
+          "text": "Delete it, and say in the report that you opened one real record and then deleted it.",
+          "correct": true,
+          "explanation": "Being open about it builds trust, and deleting it limits the harm. Programs value this honesty."
+        },
+        {
+          "id": "second-opinion",
+          "text": "Send it to a friend to double-check the problem.",
+          "correct": false,
+          "explanation": "That spreads the data further and breaks the program's rules."
+        }
+      ]
+    },
+    {
+      "id": "cookie",
+      "prompt": "Your example request includes your session cookie. What do you do with it?",
+      "options": [
+        {
+          "id": "as-is",
+          "text": "Paste the request exactly as it is.",
+          "correct": false,
+          "explanation": "A session cookie works like a temporary password. Anyone reading the report could act as you."
+        },
+        {
+          "id": "placeholder",
+          "text": "Replace the cookie's value with a placeholder such as [REDACTED].",
+          "correct": true,
+          "explanation": "The request still shows what matters, and your secret stays private. Do the same for tokens, keys and passwords."
+        },
+        {
+          "id": "for-triage",
+          "text": "Leave it in, so triage can sign in as you to check.",
+          "correct": false,
+          "explanation": "Triage should reproduce the problem with its own accounts. Never hand over working credentials."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Show the problem once, cleanly, with your own accounts. Remove personal data and secrets, and be open about anything you accessed by accident."
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Cannot report · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center pt-md-3"><div class="col-lg-7 form-panel">
+  <h1 class="h3">You cannot report to this program</h1>
+  <p>{{ reason }}</p>
+  <a class="btn btn-outline-primary" href="{% url 'programs:detail' program.slug %}">Back to {{ program.title }}</a>
+</div></div>
+{% endblock %}

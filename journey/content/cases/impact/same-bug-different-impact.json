@@ -1,0 +1,98 @@
+{
+  "key": "impact/same-bug-different-impact",
+  "chapter": "impact",
+  "order": 2,
+  "version": 1,
+  "status": "published",
+  "title": "Same bug, different impact",
+  "summary": "One kind of flaw in two places: why the label isn't the impact.",
+  "organisation": "Meadow Lane Library (fictional)",
+  "brief": {
+    "program": "Meadow Lane Library accounts program",
+    "in_scope": [
+      "my.meadowlane.example: library accounts, newsletter sign-up and password reset"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only accounts you registered yourself.",
+      "Not accepted: missing rate limits without a demonstrated security impact.",
+      "Severity guide: Low means only your own account is affected, or non-sensitive information is shown. Medium means other users' actions or non-personal data are affected. High means other users' personal or payment data is exposed or changed. Critical means any account or the whole service can be taken over with no action by the victim."
+    ]
+  },
+  "situation": "Two forms have no limit on attempts. The newsletter sign-up accepts unlimited sign-ups. The password-reset page accepts unlimited guesses of the 6-digit reset code. You checked both only with your own test account and your own email address.",
+  "questions": [
+    {
+      "id": "compare",
+      "prompt": "Which finding deserves the higher suggested severity?",
+      "options": [
+        {
+          "id": "reset",
+          "text": "The reset code: unlimited guesses of a 6-digit code can realistically lead to taking over another member's account.",
+          "correct": true,
+          "explanation": "Same kind of flaw, very different result. What an attacker can realistically achieve is the impact."
+        },
+        {
+          "id": "same",
+          "text": "Both the same: they are the same kind of vulnerability.",
+          "correct": false,
+          "explanation": "The label is only the mechanism. Impact depends on what the flaw protects."
+        },
+        {
+          "id": "newsletter",
+          "text": "The newsletter: an attacker could send many sign-ups very quickly.",
+          "correct": false,
+          "explanation": "Lots of sign-ups is a nuisance at most. Nothing sensitive is at risk."
+        }
+      ]
+    },
+    {
+      "id": "criteria",
+      "prompt": "What should you do about the newsletter finding?",
+      "options": [
+        {
+          "id": "skip",
+          "text": "Leave it out: the program doesn't accept missing rate limits without a demonstrated security impact, and there isn't one.",
+          "correct": true,
+          "explanation": "The program's criteria decide what is reportable. Respecting them saves everyone's time."
+        },
+        {
+          "id": "report-anyway",
+          "text": "Report it as Medium so it gets looked at.",
+          "correct": false,
+          "explanation": "It is excluded by the rules, and Medium would overstate it. Expect it to be closed as Informational or Out of scope."
+        },
+        {
+          "id": "bundle",
+          "text": "Combine both findings into one report so the serious one carries the weak one.",
+          "correct": false,
+          "explanation": "Report each issue on its own merits. Bundling makes triage harder and blurs the impact of each."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "How do you show the reset-code impact safely?",
+      "options": [
+        {
+          "id": "own-account",
+          "text": "Only against your own account: show with a modest number of attempts that repeated wrong codes are checked without slowing down, then work out how long guessing every code would take. Don't attempt a takeover, exhaust the service's resources or test anyone else's account.",
+          "correct": true,
+          "explanation": "That proves the weakness and lets the team judge exploitability, while every attempt stays on your own account and within safe limits."
+        },
+        {
+          "id": "real-member",
+          "text": "Guess a real member's code to prove takeover is possible.",
+          "correct": false,
+          "explanation": "Never attack other people's accounts. It is unauthorised, and it isn't needed to show the issue."
+        },
+        {
+          "id": "claim",
+          "text": "Just write \"this could be brute forced\" and leave the rest to the team.",
+          "correct": false,
+          "explanation": "An untested claim is hard to triage. Show the behaviour on your own account and explain the realistic result."
+        }
+      ]
+    }
+  ],
+  "takeaway": "The kind of vulnerability is not its impact. Ask what an attacker could realistically achieve here, check the program's criteria, and show it safely."
+}

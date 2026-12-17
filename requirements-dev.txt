@@ -1,0 +1,5 @@
+# Development tools, pinned exactly (verified on PyPI on 13 December 2026).
+-r requirements.txt
+coverage==7.18.0
+ruff==0.17.7
+pip-audit==2.10.1

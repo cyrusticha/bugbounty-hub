@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Public showcase · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-1">Public showcase</h1>
+  <p class="text-body-secondary">An optional public page where you choose a few learning achievements to share. It is private until you publish it, and you can unpublish it at any time.</p>
+
+  <section class="content-section" aria-labelledby="status-heading">
+    <h2 class="h5" id="status-heading">Status</h2>
+    {% if profile.published %}
+    <p class="mb-2"><span class="badge text-bg-success">Public</span> since {{ profile.published_at|date:"j M Y" }}. Anyone with this link can see the page:</p>
+    <p><code class="showcase-link">{{ public_url }}</code></p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'showcase:preview' %}">View it</a>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="unpublish"><button class="btn btn-outline-danger btn-sm" type="submit">Unpublish now</button></form>
+    </div>
+    <p class="small text-body-secondary mt-2 mb-0">Unpublishing takes effect at once and permanently retires this link. Publishing again creates a new one.</p>
+    {% else %}
+    <p class="mb-0"><span class="badge text-bg-secondary">Private</span> Nothing is public. {% if profile.pk %}Your choices are saved; preview them, then publish when you are ready.{% else %}Choose what you would like to show below.{% endif %}</p>
+    {% endif %}
+  </section>
+
+  <section class="content-section" aria-labelledby="choose-heading">
+    <h2 class="h5" id="choose-heading">What to show</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% include "includes/form_field.html" with field=form.public_name %}
+      <fieldset class="mb-3" aria-describedby="milestones-help">
+        <legend class="form-label">{{ form.milestones.label }}</legend>
+        {% for box in form.milestones %}<div class="form-check">{{ box.tag }}<label class="form-check-label" for="{{ box.id_for_label }}">{{ box.choice_label }}</label></div>
+        {% empty %}<p class="small text-body-secondary mb-1">{% if journey_on %}You have not earned a practice milestone yet.{% else %}The Practice Journey is switched off or hidden, so no practice milestones can be shown.{% endif %}</p>{% endfor %}
+        <div class="form-text" id="milestones-help">{{ form.milestones.help_text }}</div>
+        {% for error in form.milestones.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </fieldset>
+      <fieldset class="mb-3" aria-describedby="recognitions-help">
+        <legend class="form-label">{{ form.recognitions.label }}</legend>
+        {% for box in form.recognitions %}<div class="form-check">{{ box.tag }}<label class="form-check-label" for="{{ box.id_for_label }}">{{ box.choice_label }}</label></div>
+        {% empty %}<p class="small text-body-secondary mb-1">You do not hold a recognition yet. Recognition is curated by the platform team, sometimes on an organisation's nomination.</p>{% endfor %}
+        <div class="form-text" id="recognitions-help">{{ form.recognitions.help_text }}</div>
+        {% for error in form.recognitions.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </fieldset>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="submit" name="then" value="preview">Save and preview</button>
+        <button class="btn btn-outline-primary" type="submit" name="then" value="stay">Save</button>
+      </div>
+    </form>
+  </section>
+
+  {% if profile.pk and not profile.published %}
+  <section class="content-section" aria-labelledby="publish-heading">
+    <h2 class="h5" id="publish-heading">Publish</h2>
+    <p class="small"><a href="{% url 'showcase:preview' %}">Preview your page</a> first: publishing shows exactly that, and nothing more.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="publish">
+      {% include "includes/form_errors.html" with form=publish_form %}
+      {% include "programs/manage/_field.html" with field=publish_form.consent %}
+      <button class="btn btn-success" type="submit">Publish my showcase</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="content-section" aria-labelledby="privacy-heading">
+    <h2 class="h5" id="privacy-heading">Your privacy</h2>
+    <ul class="small">
+      <li>Shown publicly, only after you publish: the name above and the items you tick, each with its month.</li>
+      <li>Never shown: your email address, profile details, practice progress or answers, reports, findings, rewards, organisations you work with, or any totals.</li>
+      <li>The page has an unguessable address, asks search engines not to index it, and is never listed anywhere on BugBounty Hub.</li>
+      <li>If you reset your practice or an award is withdrawn, the item disappears from the page at once.</li>
+    </ul>
+    {% if profile.pk %}
+    <form method="post" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="erase"><button class="btn btn-link btn-sm text-danger p-0" type="submit">Delete my showcase settings</button></form>
+    {% endif %}
+  </section>
+</div></div>
+{% endblock %}

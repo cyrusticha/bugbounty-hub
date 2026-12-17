@@ -1,0 +1,333 @@
+{
+  "cases": {
+    "disclosure/asking-to-publish": {
+      "1": "f6fc1e5480b5f5e9ee858df0e2a1a1dfc6c598d533cff150b4125dad8fc3ec5f"
+    },
+    "disclosure/coordinating-a-fix": {
+      "1": "ad9d1b3e4e89dfb3c1a1fd64b9322b6b15f935929c41ab8e1c0d82a0fb8f4b5d"
+    },
+    "disclosure/outside-the-program": {
+      "1": "778a1b4bb68f1101fe245ebde6be51b8238be9e2786627e5af3903e8f574c4ea"
+    },
+    "disclosure/who-may-know": {
+      "1": "086c4d60e4de4eba69732a8e0c46d594b623bf57a22bf451360ef5e109f2347d"
+    },
+    "impact/conditions-and-chains": {
+      "1": "7f467824539ae7b7db898526935ecf5d8b24e6e776832dad13e7f7dd401233a4"
+    },
+    "impact/reading-the-guide": {
+      "1": "abe9b463b709e3f628ac49a4f4041ff80b300bc808682482f2b652e36594a621"
+    },
+    "impact/same-bug-different-impact": {
+      "1": "6f4c331b4d04886857edc3b45e060c7126acce141200dc877af2125f75172176"
+    },
+    "impact/when-the-program-disagrees": {
+      "1": "9f3b4a74bcafcc6676a6172e86f16d64e9816b0e8a9e95a5d48882810ea20689"
+    },
+    "report-craft/ai-assisted-findings": {
+      "1": "884ed57641b4b512cde312e328aa4a8c4803740701e9aac2770c0e8ed3da3ebc"
+    },
+    "report-craft/impact-in-plain-words": {
+      "1": "1e683ef2ddc50f38de4cc0c115740a9c8ec0a9a5fd8ff31c62a1cb4f9a5f3678"
+    },
+    "report-craft/just-enough-evidence": {
+      "1": "c48f6fc5b5d1e7bda928965acf434dee46c20991b6d1e38812619d066ffe17a5"
+    },
+    "report-craft/observed-vs-assumed": {
+      "1": "f5a040ef412a440364412bd305a62f076ab31b4a2a9f7fbaa3e18507c975c600"
+    },
+    "report-craft/reproducible-steps": {
+      "1": "aed308d7aee4dbc153f5c9cfa83d0025fc274a7cb9aeab3f95ba474af2d33dc4"
+    },
+    "scope/ask-dont-assume": {
+      "1": "1d68d89e75c0556973e74aeb1b91f28475ccc213c98e65de86563e74d3d02c08"
+    },
+    "scope/exclusion-list": {
+      "1": "fd855545b54d7c6a4ba2ff973ed42f7e85920a961d9bee9b75d6bb29d2c6b976"
+    },
+    "scope/in-or-out": {
+      "1": "266b518dbeeef66369f8f265be8f0c780050d3392827f2dbd1d335f0bf77500d"
+    },
+    "scope/when-to-stop": {
+      "1": "f8ae937a52d1e562b92201a431cb047b46a337191c426bba5280a3bd0c07589c"
+    }
+  },
+  "milestones": {
+    "seal-disclosure-steward": {
+      "requires": [
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ]
+    },
+    "seal-field-guide": {
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        },
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        },
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        },
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ]
+    },
+    "seal-report-crafter": {
+      "requires": [
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        }
+      ]
+    },
+    "seal-scope-navigator": {
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        },
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        },
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        },
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        }
+      ]
+    },
+    "seal-severity-calibrator": {
+      "requires": [
+        {
+          "case": "impact/reading-the-guide",
+          "min_version": 1
+        },
+        {
+          "case": "impact/same-bug-different-impact",
+          "min_version": 1
+        },
+        {
+          "case": "impact/conditions-and-chains",
+          "min_version": 1
+        },
+        {
+          "case": "impact/when-the-program-disagrees",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-ai-assisted-findings": {
+      "requires": [
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-ask-dont-assume": {
+      "requires": [
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-asking-to-publish": {
+      "requires": [
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-conditions-and-chains": {
+      "requires": [
+        {
+          "case": "impact/conditions-and-chains",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-coordinating-a-fix": {
+      "requires": [
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-exclusion-list": {
+      "requires": [
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-impact-in-plain-words": {
+      "requires": [
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-in-or-out": {
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-just-enough-evidence": {
+      "requires": [
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-observed-vs-assumed": {
+      "requires": [
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-outside-the-program": {
+      "requires": [
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-reading-the-guide": {
+      "requires": [
+        {
+          "case": "impact/reading-the-guide",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-reproducible-steps": {
+      "requires": [
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-same-bug-different-impact": {
+      "requires": [
+        {
+          "case": "impact/same-bug-different-impact",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-when-the-program-disagrees": {
+      "requires": [
+        {
+          "case": "impact/when-the-program-disagrees",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-when-to-stop": {
+      "requires": [
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-who-may-know": {
+      "requires": [
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        }
+      ]
+    }
+  }
+}

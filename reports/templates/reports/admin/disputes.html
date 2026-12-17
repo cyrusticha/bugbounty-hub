@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Disputes · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Disputes</h1>
+<h2 class="h5 mt-3">Open</h2>
+{% if open_disputes %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Report</th><th scope="col">Organization</th><th scope="col">Raised by</th><th scope="col">Opened</th></tr></thead>
+  <tbody>{% for dispute in open_disputes %}
+    <tr><td><a href="{% url 'reports:admin_dispute' dispute.pk %}">{{ dispute.report.reference }}</a><br><span class="small">{% include "reports/_status_badge.html" with report=dispute.report %}</span></td><td>{{ dispute.report.program.organization.name }}</td><td>{{ dispute.raised_by.display_name }}</td><td class="small">{{ dispute.created_at|date:"j M Y" }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="text-body-secondary">No open disputes.</p>{% endif %}
+<h2 class="h5 mt-4">Recently resolved</h2>
+<ul class="list-unstyled small">
+  {% for dispute in resolved %}<li><a href="{% url 'reports:admin_dispute' dispute.pk %}">{{ dispute.report.reference }}</a> · resolved {{ dispute.resolved_at|date:"j M Y" }}{% if dispute.reopened %} · reopened{% endif %}</li>
+  {% empty %}<li class="text-body-secondary">None.</li>{% endfor %}
+</ul>
+{% endblock %}

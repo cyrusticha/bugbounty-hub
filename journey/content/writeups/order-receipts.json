@@ -1,0 +1,60 @@
+{
+  "key": "order-receipts",
+  "version": 2,
+  "order": 1,
+  "status": "published",
+  "title": "Receipts from another account",
+  "summary": "Write up an access-control finding you confirmed with two of your own test accounts.",
+  "organisation": "Lantern Books (fictional)",
+  "brief": {
+    "program": "Lantern Books web shop",
+    "in_scope": ["shop.lanternbooks.example"],
+    "out_of_scope": ["Payment provider pages", "Denial-of-service testing"],
+    "rules": [
+      "Test only with accounts you created yourself.",
+      "Do not view, keep or share other customers' data.",
+      "Stop and report as soon as you confirm an issue."
+    ]
+  },
+  "asset": "shop.lanternbooks.example",
+  "finding": "You created two test accounts on shop.lanternbooks.example, called Account A and Account B, and placed one small order with each.\n\nSigned in as Account A, you opened your own receipt. Its address ends with the order number. You changed that number to the order number of Account B's order, and the page showed Account B's receipt: the test name, the shipping address you entered for Account B, and the items.\n\nYou tried this once, with your own two accounts only, and stopped.",
+  "checks": [
+    {
+      "criterion": "evidence",
+      "section": "evidence",
+      "any": ["test account", "own account", "my accounts", "both accounts", "account a", "account b", "second account"],
+      "hint": "Say that both accounts involved were your own test accounts.",
+      "why": "The organisation needs to know you stayed within the rules and did not touch real customers' data."
+    },
+    {
+      "criterion": "impact",
+      "section": "impact",
+      "any": ["did not", "didn't", "only my", "only with my", "own test", "not access", "have not", "not tested", "only tested"],
+      "hint": "State the limit of what you tested: only your own accounts, and no real customer's receipt.",
+      "why": "Being clear about limits lets the organisation judge the risk honestly, and decide severity themselves."
+    },
+    {
+      "criterion": "impact",
+      "section": "impact",
+      "any": ["receipt", "address", "name", "items", "order details"],
+      "hint": "Name the information that was exposed, such as the name, shipping address and items on a receipt.",
+      "why": "Saying exactly what data is exposed is what makes impact concrete."
+    },
+    {
+      "criterion": "remediation",
+      "section": "remediation",
+      "any": ["belongs", "owner", "ownership", "authoris", "authoriz", "access check", "permission", "signed-in account", "signed in account"],
+      "hint": "Suggest checking, on the server, that the receipt belongs to the signed-in account.",
+      "why": "The fix for this kind of issue is a server-side ownership check, not hiding the order number."
+    }
+  ],
+  "model": {
+    "summary": "On shop.lanternbooks.example, while signed in as one of my own test accounts, I could open the receipt of my second test account by changing the order number in the receipt address. I did not test real customers' orders, but the same behaviour may expose other customers' names, shipping addresses and items.",
+    "scope": "Asset: shop.lanternbooks.example, the receipt page for orders. The web shop is listed in scope for the Lantern Books program.",
+    "steps": "1. Create two test accounts, Account A and Account B, and place one small order with each.\n2. Sign in as Account A and open the receipt for Account A's order.\n3. In the address bar, replace Account A's order number with Account B's order number.\n4. Observe that Account B's receipt is shown while signed in as Account A.",
+    "evidence": "Signed in as Account A, the receipt page for Account B's order showed Account B's test name, test shipping address and items. Both accounts are my own test accounts. I made this request once and kept no other data.",
+    "impact": "A signed-in customer can read receipts that belong to other accounts, including name, shipping address and purchased items, if they know or guess an order number. I tested only with my own two accounts and did not access any real customer's receipt, so I have not confirmed how predictable real order numbers are. Lantern Books is best placed to judge severity.",
+    "remediation": "On the server, check that the requested order belongs to the signed-in account before showing its receipt, and return a not-found page otherwise. Consider adding a regression test for this check."
+  },
+  "takeaway": "A strong access-control report shows the issue with your own accounts, names the exposed data precisely, and says plainly what you did not test."
+}

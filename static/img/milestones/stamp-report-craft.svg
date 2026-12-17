@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Report Craft stamp">
+<circle cx="60" cy="60" r="54" fill="#3730a3"/>
+<circle cx="60" cy="60" r="47" fill="none" stroke="#6366f1" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="60" cy="60" r="38" fill="#6366f1" opacity="0.35"/>
+<path d="M47 38h19l9 9v35H47z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M66 38v9h9M53 56h16M53 64h16M53 72h10" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

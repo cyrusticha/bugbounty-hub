@@ -1,0 +1,10 @@
+{% if show %}
+<section class="card mb-3" aria-labelledby="nominate-heading"><div class="card-body">
+  <h2 class="h5 card-title" id="nominate-heading">Recognition</h2>
+  {% if pending %}<p class="small mb-0">You have a nomination for this researcher waiting for review.</p>
+  {% else %}
+  <p class="small mb-2">Optional: suggest this researcher for a curated recognition, such as clear communication or careful scope. Administrators decide.</p>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'showcase:nominate' report.reference %}">Nominate for recognition</a>
+  {% endif %}
+</div></section>
+{% endif %}

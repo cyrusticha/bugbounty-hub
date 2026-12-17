@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Create organization · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3">
+  <div class="col-md-8 col-lg-6 form-panel">
+    <h1 class="h3 mb-3">Create an organization</h1>
+    <p class="text-body-secondary">
+      An organization publishes bug bounty programs and reviews the reports it receives.
+      You become its owner. You can own one organization, and you keep your researcher account.
+    </p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-primary">Create organization</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

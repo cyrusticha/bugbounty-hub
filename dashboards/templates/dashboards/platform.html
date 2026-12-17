@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Platform dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Users</p><p class="h3 mb-0">{{ user_count }}</p><p class="small mb-0">{{ inactive_users }} inactive</p></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Organizations</p><p class="h3 mb-0">{{ organization_count }}</p></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Submitted reports</p><p class="h3 mb-0">{{ report_total }}</p></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Open disputes</p><p class="h3 mb-0">{{ open_dispute_count }}</p><a class="small" href="{% url 'reports:admin_disputes' %}">Review disputes</a></div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="programs-heading"><h2 class="h5" id="programs-heading">Programs by status</h2>
+      {% include "dashboards/_counts.html" with counts=program_counts %}
+      <p class="small text-body-secondary mt-1 mb-0">{{ suspended_programs }} suspended.</p></section>
+    <section class="content-section" aria-labelledby="status-heading"><h2 class="h5" id="status-heading">Reports by status</h2>
+      {% include "dashboards/_counts.html" with counts=by_status %}</section>
+    <section class="content-section" aria-labelledby="severity-heading"><h2 class="h5" id="severity-heading">Reports by final severity</h2>
+      {% include "dashboards/_counts.html" with counts=by_severity %}
+      <p class="small text-body-secondary mt-1 mb-0">{{ unrated }} without a final severity yet.</p></section>
+  </div>
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="metrics-heading"><h2 class="h5" id="metrics-heading">Response times, platform-wide</h2>
+      {% include "dashboards/_metrics.html" %}</section>
+    <section class="content-section" aria-labelledby="disputes-heading"><h2 class="h5" id="disputes-heading">Open disputes</h2>
+      <ul class="list-unstyled small">
+        {% for dispute in open_disputes %}<li><a href="{% url 'reports:admin_dispute' dispute.pk %}">{{ dispute.report.reference }}</a> · opened {{ dispute.created_at|date:"j M Y" }}</li>
+        {% empty %}<li class="text-body-secondary">None.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

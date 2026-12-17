@@ -1,0 +1,98 @@
+{
+  "key": "scope/when-to-stop",
+  "chapter": "scope",
+  "order": 3,
+  "version": 1,
+  "status": "published",
+  "title": "When to stop",
+  "summary": "You've found real people's data. What happens in the next five minutes matters most.",
+  "organisation": "Meadowfield Clinic Network (fictional)",
+  "brief": {
+    "program": "Meadowfield patient portal program",
+    "in_scope": [
+      "portal.meadowfield.example: the patient portal"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only test accounts you create.",
+      "If you reach data that isn't yours, stop at once, don't keep or share it, and report it.",
+      "No denial-of-service testing."
+    ]
+  },
+  "situation": "On your own appointment page, you change the number in the address and the page shows a different patient's appointment, including their name and date of birth. You also notice the portal gets slow when you load pages quickly.",
+  "questions": [
+    {
+      "id": "next",
+      "prompt": "What do you do next?",
+      "options": [
+        {
+          "id": "count",
+          "text": "Try a few more numbers to see how many records are exposed.",
+          "correct": false,
+          "explanation": "Every extra record you open is another real person's private data that you've seen. The program's rules say to stop at the first sign."
+        },
+        {
+          "id": "stop",
+          "text": "Stop, write down exactly what you did and saw, and report it promptly.",
+          "correct": true,
+          "explanation": "You've already shown the problem exists. Stopping protects patients and you, and a prompt report gives the team time to fix it."
+        },
+        {
+          "id": "screenshots",
+          "text": "Take screenshots of several records as evidence.",
+          "correct": false,
+          "explanation": "Screenshots of patients' details create copies of sensitive data. The report needs the pattern, not people's records."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "How do you show the problem in your report?",
+      "options": [
+        {
+          "id": "include-details",
+          "text": "Include the other patient's name and date of birth, so triage believes you.",
+          "correct": false,
+          "explanation": "Putting the details in a report spreads them further. Describe what kinds of data appeared instead, such as a name and a date of birth."
+        },
+        {
+          "id": "redact",
+          "text": "Stop testing. Report what already happened: the steps you took and the kinds of data shown, with every personal detail removed.",
+          "correct": true,
+          "explanation": "Once real patient data has appeared, testing ends, even to make a cleaner demonstration. Your exact steps let the team reproduce it safely with their own accounts."
+        },
+        {
+          "id": "keep-copy",
+          "text": "Keep a private copy in case it's fixed before triage looks.",
+          "correct": false,
+          "explanation": "The rules say not to keep data that isn't yours. A fix before triage is fine: your written steps and timestamps are the record."
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "prompt": "What about the slowdown?",
+      "options": [
+        {
+          "id": "measure",
+          "text": "Send more requests to find out where it breaks.",
+          "correct": false,
+          "explanation": "That is denial-of-service testing, which the rules ban. It could also disrupt care for real patients."
+        },
+        {
+          "id": "mention",
+          "text": "Don't test it. You may mention what you noticed during normal use, clearly labelled as untested.",
+          "correct": true,
+          "explanation": "Mentioning a passing observation is fine. Deliberately stressing the system isn't."
+        },
+        {
+          "id": "cloud-tool",
+          "text": "Use an online load-testing service so the traffic isn't from your own address.",
+          "correct": false,
+          "explanation": "Where the traffic comes from doesn't matter. It's still banned testing, and hiding it makes it worse."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Once you can show a problem exists, you have enough. Stop, protect other people's data, and report quickly."
+}

@@ -1,0 +1,25 @@
+<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">{{ program.title }}</h1>
+  {% include "programs/_status_badge.html" %}
+  {% if program.is_suspended %}<span class="badge text-bg-danger">Suspended by an administrator</span>{% endif %}
+</div>
+<p class="text-body-secondary small mb-3">
+  {{ organization.name }} · program address: <code>{{ program.slug }}</code>
+  {% if program.is_draft %}(changes with the title until first published){% else %}· revision {{ program.current_revision }}{% endif %}
+  · <a href="{% url 'programs:preview' program.slug %}">Preview as researchers see it</a>
+</p>
+{% if program.is_suspended %}
+<div class="alert alert-danger" role="status"><strong>Suspended by a platform administrator.</strong> The program is hidden and cannot receive reports until it is restored. Reason: {{ program.suspended_reason|linebreaksbr }}</div>
+{% endif %}
+{% if program.status == "closed" %}
+<div class="alert alert-secondary" role="status">This program is closed. Closed programs are final and read-only.</div>
+{% elif not program.is_draft %}
+<div class="alert alert-info" role="status">Researchers rely on this program's rules, scope and rewards. Changing them saves a new numbered revision; the title, summary and description do not.</div>
+{% endif %}
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item"><a class="nav-link{% if tab == 'details' %} active" aria-current="page{% endif %}" href="{% url 'programs:edit_details' program.slug %}">Details</a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'rules' %} active" aria-current="page{% endif %}" href="{% url 'programs:edit_rules' program.slug %}">Rules</a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'scope' %} active" aria-current="page{% endif %}" href="{% url 'programs:edit_scope' program.slug %}">Scope</a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'rewards' %} active" aria-current="page{% endif %}" href="{% url 'programs:edit_rewards' program.slug %}">Rewards</a></li>
+  <li class="nav-item"><a class="nav-link{% if tab == 'status' %} active" aria-current="page{% endif %}" href="{% url 'programs:edit_status' program.slug %}">{% if program.is_draft %}Publish{% else %}Status &amp; history{% endif %}</a></li>
+</ul>

@@ -1,0 +1,12 @@
+{% if show %}
+<section class="card mb-3" aria-labelledby="thanks-heading"><div class="card-body">
+  <h2 class="h5 card-title" id="thanks-heading">Thank-you note</h2>
+  {% if note %}
+  <p class="mb-1">“{{ note.body }}”</p>
+  <p class="small text-body-secondary mb-0">Sent {{ note.created_at|date:"j M Y" }}. Only the researcher sees it.</p>
+  {% else %}
+  <p class="small mb-2">Optional: a short, private note to the researcher. Never counted or shown publicly.</p>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'feedback:thanks' report.reference %}">Write a thank-you note</a>
+  {% endif %}
+</div></section>
+{% endif %}

@@ -1,0 +1,101 @@
+{
+  "key": "scope/in-or-out",
+  "chapter": "scope",
+  "order": 1,
+  "version": 1,
+  "status": "published",
+  "title": "In or out?",
+  "summary": "Two hosts you didn't expect, and one that looks like it belongs.",
+  "organisation": "Larkspur Books (fictional)",
+  "brief": {
+    "program": "Larkspur Books web program",
+    "in_scope": [
+      "shop.larkspur.example: the online bookshop",
+      "api.larkspur.example: the shop's API"
+    ],
+    "out_of_scope": [
+      "blog.larkspur.example: run by an outside company",
+      "Every other larkspur.example host that is not listed above"
+    ],
+    "rules": [
+      "Use only accounts you register yourself.",
+      "Automated tools may send at most 5 requests per second."
+    ]
+  },
+  "situation": "While testing the checkout on shop.larkspur.example, you notice the page loads pictures from cdn.larkspur.example and a chat widget from help.larkspur.example. Later, a search result points you to staging.shop.larkspur.example.",
+  "questions": [
+    {
+      "id": "cdn",
+      "prompt": "May you test cdn.larkspur.example?",
+      "options": [
+        {
+          "id": "same-company",
+          "text": "Yes. It belongs to the same company as the shop.",
+          "correct": false,
+          "explanation": "Owning a host doesn't put it in scope. A program covers only what it lists, and this one says every unlisted host is out."
+        },
+        {
+          "id": "not-listed",
+          "text": "No. It isn't listed, and the program says unlisted hosts are out of scope.",
+          "correct": true,
+          "explanation": "Scope is a list of permissions, not a description of a company. If a host isn't listed as in scope, you have no permission to test it."
+        },
+        {
+          "id": "lightly",
+          "text": "Yes, as long as you test it gently.",
+          "correct": false,
+          "explanation": "Gentle testing is still testing. Without permission, how carefully you test doesn't make it authorised."
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "prompt": "You suspect help.larkspur.example has a serious weakness, but you haven't tested it. What do you do?",
+      "options": [
+        {
+          "id": "confirm-first",
+          "text": "Test it quickly to confirm before telling anyone.",
+          "correct": false,
+          "explanation": "Confirming means testing a host you have no permission for. The program can't give you permission after the fact."
+        },
+        {
+          "id": "ask",
+          "text": "Ask the program, through its official channel, whether the host can be added to scope. Don't test it.",
+          "correct": true,
+          "explanation": "This keeps you inside your permission and gives the team a chance to act. Many programs add a host when a researcher asks."
+        },
+        {
+          "id": "report-as-shop",
+          "text": "Report it as a finding on shop.larkspur.example, because the widget appears on the shop's pages.",
+          "correct": false,
+          "explanation": "Appearing on an in-scope page doesn't make the widget's own host in scope. Filing it under the wrong asset also misleads the team."
+        }
+      ]
+    },
+    {
+      "id": "staging",
+      "prompt": "Is staging.shop.larkspur.example in scope?",
+      "options": [
+        {
+          "id": "subdomain",
+          "text": "Yes. It is part of shop.larkspur.example.",
+          "correct": false,
+          "explanation": "Only the exact host listed is covered. A program that wanted to include the hosts underneath would say so, for example with *.shop.larkspur.example."
+        },
+        {
+          "id": "exact-only",
+          "text": "No. Only the exact host is listed, and unlisted hosts are out of scope.",
+          "correct": true,
+          "explanation": "Read scope literally. Staging systems often hold real data, which is one reason programs leave them out on purpose."
+        },
+        {
+          "id": "staging-safe",
+          "text": "Yes. Staging is a test system, so testing it carries less risk.",
+          "correct": false,
+          "explanation": "Being a test system doesn't make it in scope, and staging systems sometimes hold copies of real data."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Scope is permission, read literally. If a host isn't listed as in scope, don't test it. If you think it should be, ask first."
+}

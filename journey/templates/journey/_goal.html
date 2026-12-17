@@ -1,0 +1,12 @@
+{% load journey %}<li class="journey-goal{% if state.earned %} is-earned{% endif %}">
+  <img src="{{ state.milestone.art|milestone_art }}" alt="" width="40" height="40">
+  <div class="flex-grow-1">
+    <p class="mb-1 fw-semibold">{{ state.milestone.title }}</p>
+    {% if state.earned %}
+    <p class="small text-success mb-0">Earned {{ state.earned_at|date:"j M Y" }}</p>
+    {% else %}
+    <progress class="journey-progress" max="{{ state.total }}" value="{{ state.done }}" aria-label="{{ state.milestone.title }}: {{ state.done }} of {{ state.total }}"></progress>
+    <p class="small text-body-secondary mb-0 mt-1">{{ state.done }} of {{ state.total }} case{{ state.total|pluralize }}</p>
+    {% endif %}
+  </div>
+</li>

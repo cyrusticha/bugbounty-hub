@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}New program · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3">
+  <div class="col-md-10 col-lg-8 form-panel">
+    <h1 class="h3 mb-1">New program</h1>
+    <p class="text-body-secondary">For {{ organization.name }}. It starts as a draft; you add rules, scope and rewards next.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-primary">Create draft program</button>
+      <a class="btn btn-outline-secondary ms-2" href="{% url 'programs:manage' %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

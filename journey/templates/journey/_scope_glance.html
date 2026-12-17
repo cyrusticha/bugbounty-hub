@@ -1,0 +1,14 @@
+{% load journey %}{% if show %}
+<section class="journey-glance mb-4" aria-labelledby="glance-heading">
+  <h2 class="h6 mb-2" id="glance-heading">Scope at a glance</h2>
+  <ul class="journey-glance-list">
+    <li><strong>{{ in_count }}</strong> in-scope asset{{ in_count|pluralize }}{% if asset_types %} <span class="text-body-secondary">({{ asset_types|join:", " }})</span>{% endif %}</li>
+    <li><strong>{{ out_count }}</strong> explicitly out of scope</li>
+    <li class="{% if has_exclusions %}is-yes{% else %}is-no{% endif %}">Exclusions {% if has_exclusions %}listed: read them before testing{% else %}not provided{% endif %}</li>
+    <li class="{% if has_rules %}is-yes{% else %}is-no{% endif %}">Testing rules {% if has_rules %}listed{% else %}not provided{% endif %}</li>
+    <li class="{% if has_disclosure %}is-yes{% else %}is-no{% endif %}">Disclosure policy {% if has_disclosure %}listed{% else %}not provided{% endif %}</li>
+    <li class="{% if has_safe_harbor %}is-yes{% else %}is-no{% endif %}">Safe harbor statement {% if has_safe_harbor %}included{% else %}not included{% endif %}</li>
+  </ul>
+  <p class="small text-body-secondary mb-0">A summary of the sections below; the full text is what counts.{% if practice %} <a href="{{ practice|case_url }}">Practise reading scope</a>{% endif %}</p>
+</section>
+{% endif %}

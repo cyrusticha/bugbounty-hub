@@ -1,0 +1,73 @@
+{
+  "key": "disclosure/who-may-know",
+  "chapter": "disclosure",
+  "order": 1,
+  "version": 1,
+  "status": "published",
+  "title": "Who may know",
+  "summary": "Your report is accepted but not fixed. Two people want to hear about it.",
+  "organisation": "Willowbrook School District (fictional)",
+  "brief": {
+    "program": "Willowbrook parent portal program",
+    "in_scope": [
+      "parents.willowbrook.example: the parent portal"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Don't share details of unresolved reports with anyone outside the program.",
+      "Publishing is allowed only with the district's written agreement after a fix."
+    ]
+  },
+  "situation": "Your report about the parent portal was accepted last week but isn't fixed yet. A friend asks for the details to use in a conference talk next month. In an online research chat, someone asks whether you've “found anything good” on the Willowbrook program.",
+  "questions": [
+    {
+      "id": "talk",
+      "prompt": "What do you tell your friend?",
+      "options": [
+        {
+          "id": "share",
+          "text": "Share the details: they're a friend and won't misuse them.",
+          "correct": false,
+          "explanation": "Until it's fixed, every person who knows is another way for the details to leak. That puts children's families at risk."
+        },
+        {
+          "id": "not-yet",
+          "text": "Not until it's fixed, and only if the district agrees to disclosure. Then they can ask about it.",
+          "correct": true,
+          "explanation": "Keeping it confidential protects the people the portal serves. Once it's fixed and agreed, sharing is welcome."
+        },
+        {
+          "id": "anonymise",
+          "text": "Share it, but without naming the district.",
+          "correct": false,
+          "explanation": "A technical write-up can often be traced back to the organisation. The rule covers the details, not just the name."
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "prompt": "What do you say in the chat?",
+      "options": [
+        {
+          "id": "hint",
+          "text": "Hint that the portal has a juicy issue, without details.",
+          "correct": false,
+          "explanation": "Even a hint tells others where to look while families are still exposed."
+        },
+        {
+          "id": "nothing",
+          "text": "Say nothing about unresolved reports. A neutral reply is fine.",
+          "correct": true,
+          "explanation": "“Nothing I can talk about” gives nobody a lead, and it's what a trustworthy researcher says."
+        },
+        {
+          "id": "blurred",
+          "text": "Post a screenshot with the names blurred.",
+          "correct": false,
+          "explanation": "A screenshot shares the details the rule protects. Blurring often fails, too."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Until a fix and an agreement, a report stays between you and the program. A hint is still a leak."
+}

@@ -1,0 +1,12 @@
+{% load durations %}
+<div class="table-responsive">
+  <table class="table table-sm mb-2">
+    <thead><tr><th scope="col">Metric</th><th scope="col" class="text-end">Median</th><th scope="col" class="text-end">Average</th><th scope="col" class="text-end">Reports</th></tr></thead>
+    <tbody>
+      {% for key, metric in metrics.items %}
+      <tr><td>{{ metric.label }}</td><td class="text-end">{{ metric.median|duration }}</td><td class="text-end">{{ metric.average|duration }}</td><td class="text-end">{{ metric.count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="small text-body-secondary mb-0">Waiting for a first response: <strong>{{ waiting.count }}</strong>{% if waiting.oldest %} (oldest waiting {{ waiting.oldest|duration }}){% endif %}. Waiting reports are not included in the medians.</p>

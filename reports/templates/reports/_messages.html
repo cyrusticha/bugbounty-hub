@@ -1,0 +1,10 @@
+{% for message in messages_list %}
+<article class="card mb-2 {% if message.is_internal %}border-warning bg-warning-subtle{% endif %}">
+  <div class="card-body py-2">
+    <p class="small text-body-secondary mb-1">{% if message.is_internal %}<span class="badge text-bg-warning">Internal note</span> {% endif %}{{ message.author.display_name }} · {{ message.created_at|date:"j M Y, H:i" }}</p>
+    <p class="mb-0 text-break">{{ message.body|linebreaksbr }}</p>
+  </div>
+</article>
+{% empty %}
+<p class="small text-body-secondary">No messages yet.</p>
+{% endfor %}

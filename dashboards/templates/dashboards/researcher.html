@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load money durations journey %}
+{% block title %}Dashboard · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Your dashboard</h1>
+  <div>
+    <a class="btn btn-primary" href="{% url 'programs:directory' %}">Find a program</a>
+    {% if org_nav.can_create %}<a class="btn btn-outline-secondary ms-2" href="{% url 'organizations:create' %}">Create organization</a>{% endif %}
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Submitted reports</p><p class="h3 mb-0">{{ submitted_count }}</p></div></div></div>
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Drafts</p><p class="h3 mb-0">{{ draft_count }}</p></div></div></div>
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Recorded awards</p>
+    {% for award in awards %}<p class="h5 mb-0">{{ award.total|money:award.currency }}</p>{% empty %}<p class="h5 mb-0">None yet</p>{% endfor %}
+    <p class="small text-body-secondary mb-0">Records only; the platform does not handle payments.</p>
+  </div></div></div>
+</div>
+{% if needs_info %}
+<div class="alert alert-warning" role="status">
+  <strong>Waiting for you:</strong>
+  {% for report in needs_info %}<a href="{% url 'reports:detail' report.reference %}">{{ report.reference }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+  {% if needs_info|length == 1 %}needs{% else %}need{% endif %} more information.
+</div>
+{% endif %}
+{% journey_dashboard_card %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="open-heading">
+      <h2 class="h5" id="open-heading">Open reports</h2>
+      {% if open_counts %}{% include "dashboards/_counts.html" with counts=open_counts %}{% else %}<p class="small text-body-secondary">No open reports.</p>{% endif %}
+      <a class="small" href="{% url 'reports:mine' %}">All my reports</a>{% if feedback_nav.enabled %} · <a class="small" href="{% url 'feedback:outcomes' %}">Your report outcomes, explained</a>{% endif %}
+    </section>
+    <section class="content-section" aria-labelledby="drafts-heading">
+      <h2 class="h5" id="drafts-heading">Drafts</h2>
+      <ul class="list-unstyled">
+        {% for report in drafts %}<li><a href="{% url 'reports:edit_draft' report.pk %}">{{ report.display_title }}</a> <span class="small text-body-secondary">· {{ report.program.title }}</span></li>
+        {% empty %}<li class="small text-body-secondary">No drafts.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="activity-heading">
+      <h2 class="h5" id="activity-heading">Recent activity</h2>
+      <ul class="list-unstyled small">
+        {% for kind, when, item in activity %}
+        <li class="mb-2"><a href="{% url 'reports:detail' item.report.reference %}">{{ item.report.reference }}</a> ·
+          {% if kind == "status" %}status changed to <strong>{{ item.get_to_status_display }}</strong>{% else %}new message{% endif %}
+          · {{ when|date:"j M, H:i" }}</li>
+        {% empty %}<li class="text-body-secondary">Nothing yet.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

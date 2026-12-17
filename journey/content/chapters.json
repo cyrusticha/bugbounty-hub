@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    {
+      "key": "scope",
+      "order": 1,
+      "title": "Scope & Consent",
+      "story_title": "Reading the map",
+      "summary": "What you may test, what you may not, and what to do when the map is unclear.",
+      "art": "stamp-scope"
+    },
+    {
+      "key": "report-craft",
+      "order": 2,
+      "title": "Report Craft",
+      "story_title": "Writing it down",
+      "summary": "Reports that a busy team can trust, reproduce and act on.",
+      "art": "stamp-report-craft"
+    },
+    {
+      "key": "disclosure",
+      "order": 3,
+      "title": "Disclosure Stewardship",
+      "story_title": "Closing the loop",
+      "summary": "Who may know what, and when, after you find something.",
+      "art": "stamp-disclosure"
+    },
+    {
+      "key": "impact",
+      "order": 4,
+      "title": "Impact & Severity",
+      "story_title": "Weighing it fairly",
+      "summary": "Suggesting a severity you can explain: exploitability, realistic impact and the program's own guide.",
+      "art": "stamp-impact"
+    }
+  ]
+}

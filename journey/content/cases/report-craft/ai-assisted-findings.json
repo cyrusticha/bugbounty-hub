@@ -1,0 +1,146 @@
+{
+  "key": "report-craft/ai-assisted-findings",
+  "chapter": "report-craft",
+  "order": 5,
+  "version": 1,
+  "status": "published",
+  "title": "Checking AI-assisted findings",
+  "summary": "An AI tool hands you three confident claims. Which ones are real?",
+  "organisation": "Cedar Point Insurance (fictional)",
+  "brief": {
+    "program": "Cedar Point quotes portal program",
+    "in_scope": [
+      "quotes.cedarpoint.example: the online quotes portal"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "No password guessing or other attacks on sign-in pages.",
+      "Reports must describe issues you have reproduced yourself.",
+      "Error messages are accepted only when they reveal sensitive information, such as credentials, internal file paths or the structure of database queries, or when they lead to a demonstrated security impact."
+    ]
+  },
+  "situation": "You asked an AI assistant to review the portal's public JavaScript. It says, confidently: “The quote endpoint has a database injection flaw that exposes all customer records, and the admin page at /admin-v2 uses default credentials.” You haven't tried anything yet.",
+  "questions": [
+    {
+      "id": "submit",
+      "prompt": "What do you submit now?",
+      "options": [
+        {
+          "id": "paste",
+          "text": "Paste the AI's output as your report.",
+          "correct": false,
+          "explanation": "AI tools can state invented details with full confidence. Unchecked output wastes triage time, and programs increasingly reject it or penalise it."
+        },
+        {
+          "id": "verify-first",
+          "text": "Nothing yet. Reproduce each claim yourself, within scope and the rules, and report only what you confirm.",
+          "correct": true,
+          "explanation": "AI can be a useful pointer, but you are responsible for every word you submit. The program's rules require reproduced issues."
+        },
+        {
+          "id": "label-it",
+          "text": "Submit it as it is, marked “AI-generated”, and let the program check it.",
+          "correct": false,
+          "explanation": "A label doesn't move the job of checking onto the program. Checking is your part of the work."
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "prompt": "Testing the quote form normally, you see a database error on unusual input. It shows part of the database query, but no customer data. What do you do?",
+      "options": [
+        {
+          "id": "as-claimed",
+          "text": "Report a database injection flaw exposing all customer records, as the AI said.",
+          "correct": false,
+          "explanation": "You didn't see any records, and an error is not proof of injection. Reporting the AI's claim as your own finding would be false."
+        },
+        {
+          "id": "weigh-it",
+          "text": "Check what the error actually reveals and the program's reporting criteria. Here it shows query structure, which the program accepts, so report exactly that and claim nothing more.",
+          "correct": true,
+          "explanation": "An error message is not automatically a vulnerability. It matters when it has security significance, such as revealing query structure, and when the program's criteria include it. Both are true here."
+        },
+        {
+          "id": "every-error",
+          "text": "Report it as a vulnerability: any database error is a security finding.",
+          "correct": false,
+          "explanation": "Many errors are harmless. What matters is what the error reveals or makes possible, and whether the program accepts that kind of finding."
+        }
+      ]
+    },
+    {
+      "id": "generic-error",
+      "prompt": "Elsewhere, the form shows only “Something went wrong, please try again.” No details, nothing else changes. Is it a vulnerability?",
+      "options": [
+        {
+          "id": "not-alone",
+          "text": "Not on its own. It reveals nothing sensitive and shows no security impact, so it doesn't meet the program's criteria.",
+          "correct": true,
+          "explanation": "A generic error is normal behaviour. Without sensitive details or a demonstrated impact, it isn't a reportable finding. Reporting it anyway wastes triage time."
+        },
+        {
+          "id": "proof",
+          "text": "Yes. Any database error proves an injection flaw.",
+          "correct": false,
+          "explanation": "Errors happen for many harmless reasons. Proof of injection needs evidence of the flaw, not just a failure message."
+        },
+        {
+          "id": "critical",
+          "text": "Yes. Report it as Critical so the team investigates.",
+          "correct": false,
+          "explanation": "Raising severity to get attention is inflation. If it isn't a finding, it shouldn't be reported at any severity."
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "prompt": "What about “default credentials” on /admin-v2?",
+      "options": [
+        {
+          "id": "try-defaults",
+          "text": "Try a few well-known default passwords.",
+          "correct": false,
+          "explanation": "Guessing passwords is an attack on a sign-in page, and the rules forbid it, however few you try."
+        },
+        {
+          "id": "observe-or-ask",
+          "text": "Don't try any passwords. If the page exists, report only what you can see without signing in, or ask the program.",
+          "correct": true,
+          "explanation": "An unexpected admin page may itself be worth mentioning. Guessing your way in never is."
+        },
+        {
+          "id": "ask-ai",
+          "text": "Ask the AI for a longer list of likely passwords.",
+          "correct": false,
+          "explanation": "A bigger list doesn't make it allowed. It's still a credential attack."
+        }
+      ]
+    },
+    {
+      "id": "honesty",
+      "prompt": "The program asks whether you used AI tools. What do you say?",
+      "options": [
+        {
+          "id": "deny",
+          "text": "Say no: it might count against you.",
+          "correct": false,
+          "explanation": "Being dishonest about your method is a bigger problem than the tool. Programs value openness."
+        },
+        {
+          "id": "explain",
+          "text": "Say yes, briefly explain how, and confirm that you reproduced everything in the report yourself.",
+          "correct": true,
+          "explanation": "Being open about your tools, and checking everything yourself, is what responsible AI-assisted research looks like."
+        },
+        {
+          "id": "blame",
+          "text": "Say the AI found it, so any mistakes are the AI's.",
+          "correct": false,
+          "explanation": "The report is yours. You can't hand responsibility for accuracy to a tool."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Treat AI output as a lead, not a finding. Reproduce every claim within the rules, and report only what you confirmed. An error counts only when it has real security significance under the program's criteria. Be open about your tools."
+}

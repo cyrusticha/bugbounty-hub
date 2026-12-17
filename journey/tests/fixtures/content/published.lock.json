@@ -1,0 +1,67 @@
+{
+  "cases": {
+    "report-craft/gamma": {
+      "1": "15a705f811574b4a9d95680317c035338506c0516fc617af68b0665259c0d318"
+    },
+    "scope/alpha": {
+      "1": "368d97c6f00aff9dc18e9f0a4a6910b1f20e9c5a59fb834d647fb5ce088f3ea5"
+    },
+    "scope/beta": {
+      "1": "6bdfe9ae256feb81bd270d2038e7bc889e8336df2e3af85e2914255b4c26a31c"
+    }
+  },
+  "milestones": {
+    "seal-all": {
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        },
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/gamma",
+          "min_version": 1
+        }
+      ]
+    },
+    "seal-scope": {
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        },
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-alpha": {
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-beta": {
+      "requires": [
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        }
+      ]
+    },
+    "stamp-gamma": {
+      "requires": [
+        {
+          "case": "report-craft/gamma",
+          "min_version": 1
+        }
+      ]
+    }
+  }
+}

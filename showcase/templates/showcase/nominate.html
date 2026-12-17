@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Nominate for recognition · {{ report.reference }} · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7 form-panel">
+  <p class="small text-body-secondary mb-1"><a href="{% url 'reports:triage_detail' report.reference %}">{{ report.reference }}</a></p>
+  <h1 class="h3">Nominate for recognition</h1>
+  {% if can_nominate %}
+  <p>Suggest {{ report.researcher.display_name }} for a curated recognition. Platform administrators review every nomination and write any public citation themselves. Recognition is about conduct and quality, never about severity, volume or reward.</p>
+  <dl class="small">
+    {% for item in recognitions %}<dt>{{ item.title }}</dt><dd>{{ item.description }}</dd>{% endfor %}
+  </dl>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "includes/form_field.html" with field=form.key %}
+    {% include "includes/form_field.html" with field=form.reason %}
+    <button type="submit" class="btn btn-primary">Send nomination</button>
+    <a class="btn btn-link" href="{% url 'reports:triage_detail' report.reference %}">Cancel</a>
+  </form>
+  {% else %}
+  <p>This report's researcher can't be nominated from here.</p>
+  <a class="btn btn-outline-secondary" href="{% url 'reports:triage_detail' report.reference %}">Back to the report</a>
+  {% endif %}
+</div></div>
+{% endblock %}

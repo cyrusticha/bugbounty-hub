@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} · Scope · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<h2 class="h5">Assets</h2>
+<p class="text-body-secondary small">In-scope assets may be tested. Out-of-scope assets are listed as explicit exclusions. At least one in-scope asset is needed before publishing.</p>
+{% if assets %}
+<div class="table-responsive mb-4">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Identifier</th><th scope="col">Type</th><th scope="col">Scope</th><th scope="col">Notes</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for asset in assets %}
+      <tr{% if asset.is_retired %} class="text-body-secondary"{% endif %}>
+        <td><code>{{ asset.identifier }}</code></td>
+        <td>{{ asset.get_asset_type_display }}</td>
+        <td>
+          {% if asset.is_retired %}<span class="badge text-bg-light border">Retired {{ asset.retired_at|date:"j M Y" }}</span>
+          {% elif asset.in_scope %}<span class="badge text-bg-success">In scope</span>
+          {% else %}<span class="badge text-bg-warning">Out of scope</span>{% endif %}
+        </td>
+        <td class="small">{{ asset.notes|linebreaksbr }}</td>
+        <td class="text-end text-nowrap">
+          {% if editable and not asset.is_retired %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'programs:edit_asset' program.slug asset.pk %}">Edit<span class="visually-hidden"> {{ asset.identifier }}</span></a>
+          {% if program.is_draft %}
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'programs:delete_asset' program.slug asset.pk %}">Delete<span class="visually-hidden"> {{ asset.identifier }}</span></a>
+          {% else %}
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'programs:retire_asset' program.slug asset.pk %}">Retire<span class="visually-hidden"> {{ asset.identifier }}</span></a>
+          {% endif %}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No assets yet.</p>
+{% endif %}
+{% if editable %}
+<div class="card"><div class="card-body">
+  <h2 class="h6 card-title">Add an asset</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% for field in form %}{% include "programs/manage/_field.html" %}{% endfor %}
+    <button type="submit" class="btn btn-primary">Add asset</button>
+  </form>
+</div></div>
+{% endif %}
+{% endblock %}

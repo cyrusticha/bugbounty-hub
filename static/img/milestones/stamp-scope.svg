@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Scope and Consent stamp">
+<circle cx="60" cy="60" r="54" fill="#0f766e"/>
+<circle cx="60" cy="60" r="47" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="60" cy="60" r="38" fill="#14b8a6" opacity="0.35"/>
+<circle cx="60" cy="60" r="17" fill="none" stroke="#fff" stroke-width="4"/><circle cx="60" cy="60" r="4" fill="#fff"/><path d="M60 35v10M60 75v10M35 60h10M75 60h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} · Status · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% if program.status != "closed" %}
+    <section class="card mb-4" aria-labelledby="checklist-heading">
+      <div class="card-body">
+        <h2 class="h5 card-title" id="checklist-heading">Publish checklist</h2>
+        {% if checklist %}
+        <p class="mb-2">{% if program.is_draft %}Before publishing:{% else %}This program no longer meets the checklist. It cannot be resumed until:{% endif %}</p>
+        <ul class="mb-0">{% for key, message in checklist %}<li>{{ message }}</li>{% endfor %}</ul>
+        {% else %}
+        <p class="mb-0 text-success">At least one in-scope asset, exclusions, testing rules and a disclosure policy: all present.</p>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section aria-labelledby="actions-heading">
+      <h2 class="h5" id="actions-heading">Status</h2>
+      {% if program.is_draft %}
+      <p>Publishing lists the program in the public directory and saves revision 1 of its rules, scope and rewards. The program address is fixed from then on, and the program can never return to draft or be deleted.</p>
+      {% elif program.status == "published" %}
+      <p>Published: listed in the directory and accepting reports. Pausing keeps it visible but stops new reports.</p>
+      {% elif program.status == "paused" %}
+      <p>Paused: visible in the directory, not accepting new reports. Resuming checks the publish checklist again.</p>
+      {% else %}
+      <p>Closed: the program page stays readable so researchers can follow existing reports.</p>
+      {% endif %}
+      {% for action, label, css in actions %}
+      <form method="post" class="d-inline-block me-2 mb-2">
+        {% csrf_token %}
+        <input type="hidden" name="expected_status" value="{{ program.status }}">
+        <button type="submit" name="action" value="{{ action }}" class="btn {{ css }}"{% if action != "paused" and checklist %} disabled{% endif %}>{{ label }}</button>
+      </form>
+      {% endfor %}
+      {% if can_close %}
+      <form method="post" class="border border-danger-subtle rounded p-3 mt-3">
+        {% csrf_token %}
+        <input type="hidden" name="expected_status" value="{{ program.status }}">
+        <h3 class="h6">Close this program</h3>
+        <p class="small mb-2">Closing is permanent. The program stops accepting reports, all its settings become read-only, and it cannot be reopened.</p>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" name="confirm_close" value="yes" id="confirm-close">
+          <label class="form-check-label" for="confirm-close">I understand that closing is permanent</label>
+        </div>
+        <button type="submit" name="action" value="closed" class="btn btn-outline-danger btn-sm">Close program</button>
+      </form>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="col-lg-5">
+    <section aria-labelledby="history-heading">
+      <h2 class="h5" id="history-heading">Revision history</h2>
+      {% if revisions %}
+      <ol class="list-unstyled small">
+        {% for revision in revisions %}
+        <li class="mb-1"><strong>Revision {{ revision.number }}</strong> · {{ revision.created_at|date:"j M Y, H:i" }} · {{ revision.created_by.display_name }}{% if revision.number == program.current_revision %} <span class="badge text-bg-light border">current</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="small text-body-secondary">Revisions start when the program is first published.</p>
+      {% endif %}
+      {% if program.published_at %}<p class="small text-body-secondary">First published {{ program.published_at|date:"j M Y, H:i" }}.</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

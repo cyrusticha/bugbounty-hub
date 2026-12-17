@@ -1,0 +1,98 @@
+{
+  "key": "scope/ask-dont-assume",
+  "chapter": "scope",
+  "order": 4,
+  "version": 1,
+  "status": "published",
+  "title": "Ask, don't assume",
+  "summary": "The scope is unclear and a friend says it's fine. Is it?",
+  "organisation": "Brightwater Energy (fictional)",
+  "brief": {
+    "program": "Brightwater customer account program",
+    "in_scope": [
+      "account.brightwater.example: the customer account site",
+      "The Brightwater Home mobile app (fictional)"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Tricking or pressuring staff (social engineering) is not allowed.",
+      "Send scope questions through the program's message channel."
+    ]
+  },
+  "situation": "The scope lists the mobile app, but you can see the app talks to api-mobile.brightwater.example, which isn't mentioned anywhere. A friend says programs always include the app's server. You're also wondering whether calling customer support would tell you more about their systems.",
+  "questions": [
+    {
+      "id": "api",
+      "prompt": "May you test api-mobile.brightwater.example?",
+      "options": [
+        {
+          "id": "assume",
+          "text": "Yes. The app is in scope, so its server must be too.",
+          "correct": false,
+          "explanation": "Maybe, but you don't know that. Your friend's rule of thumb isn't the program's written permission."
+        },
+        {
+          "id": "ask",
+          "text": "Ask through the message channel first, and wait for a written answer.",
+          "correct": true,
+          "explanation": "A short question gets you a clear answer and a written record. That record protects you if anyone asks later."
+        },
+        {
+          "id": "test-then-ask",
+          "text": "Test it a little now, and ask at the same time.",
+          "correct": false,
+          "explanation": "Testing before you get an answer is testing without permission, even if the answer turns out to be yes."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "prompt": "What about calling customer support and pretending to be a customer, to learn about their systems?",
+      "options": [
+        {
+          "id": "harmless",
+          "text": "That's fine: you're only asking questions.",
+          "correct": false,
+          "explanation": "Pretending to be someone else to get information from staff is social engineering, which the rules forbid."
+        },
+        {
+          "id": "not-allowed",
+          "text": "Not allowed. Social engineering is excluded, and pretending to be someone else is never part of authorised testing.",
+          "correct": true,
+          "explanation": "Staff never agreed to be tested. Keep to the technical scope you were given."
+        },
+        {
+          "id": "no-recording",
+          "text": "Fine, as long as you don't record the call.",
+          "correct": false,
+          "explanation": "Whether or not you record the call, it's still social engineering."
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "prompt": "The program replies: “The mobile API joins the scope on 1 March.” Today is 20 February. What now?",
+      "options": [
+        {
+          "id": "start-now",
+          "text": "Start now: it will be in scope soon anyway.",
+          "correct": false,
+          "explanation": "Until 1 March you don't have permission. The date may be set so the team can prepare."
+        },
+        {
+          "id": "wait",
+          "text": "Wait until 1 March, and keep the reply for your records.",
+          "correct": true,
+          "explanation": "Permission starts when the program says it does. Keeping the reply gives you a clear record of what you were allowed to do."
+        },
+        {
+          "id": "test-quietly",
+          "text": "Start testing now, but only report after 1 March.",
+          "correct": false,
+          "explanation": "Delaying the report doesn't change when you tested. Testing before 1 March is still unauthorised."
+        }
+      ]
+    }
+  ],
+  "takeaway": "When scope is unclear, ask in writing and wait for the answer. Permission is never assumed, and it never covers tricking people."
+}

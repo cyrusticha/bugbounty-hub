@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Retire asset · {{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row"><div class="col-lg-8">
+  <h2 class="h5">Retire asset <code>{{ asset.identifier }}</code>?</h2>
+  <p>Retiring is <strong>permanent</strong>. The asset disappears from the program page and the report form, but stays on existing reports and in earlier revisions. It cannot be edited or brought back; to list this identifier again later, add it as a new asset.</p>
+  <p>A new revision of the program will be saved.</p>
+  {% if program.is_draft %}
+  <p class="text-body-secondary">Draft programs delete assets instead of retiring them.</p>
+  {% elif editable %}
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Retire asset permanently</button>
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'programs:edit_scope' program.slug %}">Cancel</a>
+  </form>
+  {% endif %}
+</div></div>
+{% endblock %}

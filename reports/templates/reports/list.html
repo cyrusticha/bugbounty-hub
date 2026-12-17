@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My reports · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">My reports</h1>
+  <div class="d-flex flex-wrap gap-2">
+    {% if feedback_nav.enabled %}<a class="btn btn-outline-secondary" href="{% url 'feedback:outcomes' %}">Outcomes, explained</a>{% endif %}
+    <a class="btn btn-outline-primary" href="{% url 'programs:directory' %}">Find a program</a>
+  </div>
+</div>
+<form method="get" class="row g-2 align-items-end mb-3" aria-label="Filter reports">
+  <div class="col-auto">{% include "includes/form_field.html" with field=form.status %}</div>
+  <div class="col-auto mb-3"><button type="submit" class="btn btn-outline-secondary">Filter</button></div>
+</form>
+{% if page.object_list %}
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Report</th><th scope="col">Program</th><th scope="col">Status</th><th scope="col">Final severity</th><th scope="col">Updated</th></tr></thead>
+    <tbody>
+      {% for report in page %}
+      <tr>
+        <td>{% if report.is_draft %}<a href="{% url 'reports:edit_draft' report.pk %}">{{ report.display_title }}</a>{% else %}<a href="{% url 'reports:detail' report.reference %}">{{ report.reference }}</a><br><span class="small">{{ report.title }}</span>{% endif %}</td>
+        <td>{{ report.program.title }}</td>
+        <td>{% include "reports/_status_badge.html" %}</td>
+        <td>{{ report.get_final_severity_display|default:"—" }}</td>
+        <td class="small">{{ report.updated_at|date:"j M Y" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "reports/_pagination.html" %}
+{% else %}
+<div class="card card-body"><p class="mb-0">No reports yet. Pick a program to start a report.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if template %}Edit template{% else %}New template{% endif %} · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7 form-panel">
+  <p class="small text-body-secondary mb-1"><a href="{% url 'feedback:templates' %}">Coaching templates</a></p>
+  <h1 class="h3">{% if template %}Edit template{% else %}New template{% endif %}</h1>
+  <p class="small text-body-secondary">Write it the way you would explain the decision to a colleague: what happened and what would help next time. Never include personal data or secrets.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+    <button type="submit" class="btn btn-primary">Save template</button>
+    <a class="btn btn-link" href="{% url 'feedback:templates' %}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

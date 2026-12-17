@@ -1,0 +1,73 @@
+{
+  "key": "disclosure/asking-to-publish",
+  "chapter": "disclosure",
+  "order": 2,
+  "version": 1,
+  "status": "published",
+  "title": "Asking to publish",
+  "summary": "It's fixed and you'd like to write about it. How do you do it well?",
+  "organisation": "Foxglove Travel (fictional)",
+  "brief": {
+    "program": "Foxglove bookings program",
+    "in_scope": [
+      "book.foxglove.example: travel bookings"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Researchers may publish after a fix, with Foxglove's written agreement.",
+      "Send publishing requests through the report's messages."
+    ]
+  },
+  "situation": "Your report was marked resolved two weeks ago. You'd like to publish a blog post about how you found the issue and how it was fixed.",
+  "questions": [
+    {
+      "id": "how",
+      "prompt": "How do you go about it?",
+      "options": [
+        {
+          "id": "publish",
+          "text": "Publish now: it's resolved.",
+          "correct": false,
+          "explanation": "The policy needs written agreement as well as a fix. Resolved doesn't mean agreed."
+        },
+        {
+          "id": "ask-with-draft",
+          "text": "Ask through the report's messages, offer to share your draft, and wait for written agreement.",
+          "correct": true,
+          "explanation": "This follows the policy, lets the team point out anything sensitive, and leaves a clear record of the agreement."
+        },
+        {
+          "id": "tell-after",
+          "text": "Publish, then send the link so they know.",
+          "correct": false,
+          "explanation": "Telling them afterwards isn't agreement, and they might have needed something removed."
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "prompt": "What belongs in the post?",
+      "options": [
+        {
+          "id": "everything",
+          "text": "Everything, including the customer data you saw while testing.",
+          "correct": false,
+          "explanation": "Customer data never belongs in a write-up. They are real people who didn't agree to appear in it."
+        },
+        {
+          "id": "lesson",
+          "text": "How the issue worked and how it was fixed. No personal data, no secrets, nothing the program asked you to leave out.",
+          "correct": true,
+          "explanation": "The lesson is what helps readers. Leaving out sensitive material keeps the post safe and keeps the program's trust."
+        },
+        {
+          "id": "live-exploit",
+          "text": "Ready-to-run attack code aimed at the live site.",
+          "correct": false,
+          "explanation": "That gives others a ready-made tool against real systems. Explain the idea instead."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Fixed isn't the same as agreed. Ask in writing, share a draft, and publish the lesson, not the data."
+}

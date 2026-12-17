@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Notifications · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h3 mb-0">Notifications</h1>
+  {% if new_count %}
+  <form method="post">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-primary">Mark all read</button></form>
+  {% endif %}
+</div>
+<p class="small text-body-secondary">Events on your reports{% if feedback_nav.enabled and org_nav.organization %} and on reports to {{ org_nav.organization.name }}{% endif %}. Open a report to see the details.{% if journey_nav.visible %} <a href="{% url 'feedback:reminders' %}">Practice reminders</a>{% endif %}</p>
+{% if items %}
+<ol class="list-group notification-list">
+  {% for item in items %}
+  <li class="list-group-item d-flex justify-content-between align-items-start gap-3{% if item.is_new %} notification-new{% endif %}">
+    <div><a href="{{ item.url }}">{{ item.text }}</a>{% if item.is_new %} <span class="badge text-bg-primary">New</span>{% endif %}</div>
+    <time class="small text-body-secondary text-nowrap" datetime="{{ item.when|date:'c' }}">{{ item.when|date:"j M Y, H:i" }}</time>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<div class="empty-state"><p class="mb-0">Nothing yet. When something happens on a report, it appears here.</p></div>
+{% endif %}
+{% endblock %}

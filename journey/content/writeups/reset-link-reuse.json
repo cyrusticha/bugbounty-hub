@@ -1,0 +1,60 @@
+{
+  "key": "reset-link-reuse",
+  "version": 1,
+  "order": 2,
+  "status": "published",
+  "title": "A reset link that works twice",
+  "summary": "Explain a password-reset weakness found on your own account, with honest conditions and limits.",
+  "organisation": "Harbour Clinic (fictional)",
+  "brief": {
+    "program": "Harbour Clinic patient portal",
+    "in_scope": ["portal.harbourclinic.example"],
+    "out_of_scope": ["Staff systems", "Social engineering of staff or patients", "Automated or high-volume testing"],
+    "rules": [
+      "Use only the test patient account issued to you.",
+      "Never attempt to access another person's account.",
+      "Keep testing to a few manual requests."
+    ]
+  },
+  "asset": "portal.harbourclinic.example",
+  "finding": "With the test patient account issued to you, you asked portal.harbourclinic.example for a password reset and used the emailed link to set a new password.\n\nOut of curiosity you opened the same link again ten minutes later. It still worked, and let you set a different password. The email says links are valid for 24 hours.\n\nYou did this with your own test account only, twice, and stopped.",
+  "checks": [
+    {
+      "criterion": "evidence",
+      "section": "evidence",
+      "any": ["test account", "own account", "my account", "test patient", "issued to me"],
+      "hint": "Say that you used only the test account issued to you.",
+      "why": "In a health-care program especially, the organisation needs to know no real patient was involved."
+    },
+    {
+      "criterion": "impact",
+      "section": "impact",
+      "any": ["24 hours", "already used", "used link", "still valid", "within", "expire", "obtain", "access to the link", "access to the email"],
+      "hint": "Explain the condition: someone would need a link that was already used, while it is still within its 24-hour validity.",
+      "why": "Conditions are part of impact. Leaving them out makes the issue sound worse than what you showed."
+    },
+    {
+      "criterion": "impact",
+      "section": "impact",
+      "any": ["did not", "didn't", "only my", "only with", "have not", "not tested", "no other"],
+      "hint": "State what you did not do: you did not try this on any other account.",
+      "why": "Clear limits build trust and help the organisation scope its own investigation."
+    },
+    {
+      "criterion": "remediation",
+      "section": "remediation",
+      "any": ["invalidate", "single-use", "single use", "one-time", "only once", "after use", "expire", "shorter"],
+      "hint": "Suggest making the link single-use: invalidate it as soon as it has been used.",
+      "why": "A specific, standard fix is easier for the organisation to adopt."
+    }
+  ],
+  "model": {
+    "summary": "Password-reset links on portal.harbourclinic.example stay valid after they have been used, so the same link can set a new password again until it expires 24 hours after it was sent.",
+    "scope": "Asset: portal.harbourclinic.example, the password-reset flow. The patient portal is listed in scope for the Harbour Clinic program.",
+    "steps": "1. Sign in as the test patient account issued for this program and sign out again.\n2. Request a password reset for that account and open the emailed link.\n3. Set a new password and confirm you can sign in with it.\n4. Open the same reset link again and observe that it still lets you set another password.",
+    "evidence": "Using only the test patient account issued to me, the reset link I had already used still opened the reset form ten minutes later and accepted a second new password. I made two manual requests in total.",
+    "impact": "Anyone who obtains a reset link that has already been used, for example from a shared mailbox or a forwarded email, could set a new password for that account while the link is still within its 24-hour validity. This needs access to the link, so the risk depends on how links are exposed. I tested only with my own test account and did not try this on any other account.",
+    "remediation": "Invalidate a reset link as soon as it has been used, and when the password changes by any route. Consider a shorter validity period for reset links."
+  },
+  "takeaway": "Conditions are part of impact: say what an attacker would need, and the report stays both accurate and useful."
+}

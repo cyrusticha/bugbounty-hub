@@ -1,0 +1,456 @@
+{
+  "milestones": [
+    {
+      "key": "stamp-in-or-out",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "In or out?",
+      "description": "Completed the practice case “In or out?”.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-exclusion-list",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "The exclusion list",
+      "description": "Completed the practice case “The exclusion list”.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-when-to-stop",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "When to stop",
+      "description": "Completed the practice case “When to stop”.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-ask-dont-assume",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "Ask, don't assume",
+      "description": "Completed the practice case “Ask, don't assume”.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-observed-vs-assumed",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Observed versus assumed",
+      "description": "Completed the practice case “Observed versus assumed”.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-reproducible-steps",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Steps someone else can follow",
+      "description": "Completed the practice case “Steps someone else can follow”.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-just-enough-evidence",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Just enough evidence",
+      "description": "Completed the practice case “Just enough evidence”.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-impact-in-plain-words",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Impact in plain words",
+      "description": "Completed the practice case “Impact in plain words”.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-ai-assisted-findings",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Checking AI-assisted findings",
+      "description": "Completed the practice case “Checking AI-assisted findings”.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-who-may-know",
+      "kind": "stamp",
+      "chapter": "disclosure",
+      "title": "Who may know",
+      "description": "Completed the practice case “Who may know”.",
+      "art": "stamp-disclosure",
+      "requires": [
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-asking-to-publish",
+      "kind": "stamp",
+      "chapter": "disclosure",
+      "title": "Asking to publish",
+      "description": "Completed the practice case “Asking to publish”.",
+      "art": "stamp-disclosure",
+      "requires": [
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-coordinating-a-fix",
+      "kind": "stamp",
+      "chapter": "disclosure",
+      "title": "Coordinating a fix timeline",
+      "description": "Completed the practice case “Coordinating a fix timeline”.",
+      "art": "stamp-disclosure",
+      "requires": [
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-outside-the-program",
+      "kind": "stamp",
+      "chapter": "disclosure",
+      "title": "Working with someone outside the program",
+      "description": "Completed the practice case “Working with someone outside the program”.",
+      "art": "stamp-disclosure",
+      "requires": [
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-scope-navigator",
+      "kind": "seal",
+      "chapter": "scope",
+      "title": "Scope Navigator",
+      "description": "Completed every case in Scope & Consent.",
+      "art": "seal-scope",
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        },
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        },
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        },
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-report-crafter",
+      "kind": "seal",
+      "chapter": "report-craft",
+      "title": "Report Crafter",
+      "description": "Completed every case in Report Craft.",
+      "art": "seal-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-disclosure-steward",
+      "kind": "seal",
+      "chapter": "disclosure",
+      "title": "Disclosure Steward",
+      "description": "Completed every case in Disclosure Stewardship.",
+      "art": "seal-disclosure",
+      "requires": [
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-reading-the-guide",
+      "kind": "stamp",
+      "chapter": "impact",
+      "title": "Reading the severity guide",
+      "description": "Completed the practice case “Reading the severity guide”.",
+      "art": "stamp-impact",
+      "requires": [
+        {
+          "case": "impact/reading-the-guide",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-same-bug-different-impact",
+      "kind": "stamp",
+      "chapter": "impact",
+      "title": "Same bug, different impact",
+      "description": "Completed the practice case “Same bug, different impact”.",
+      "art": "stamp-impact",
+      "requires": [
+        {
+          "case": "impact/same-bug-different-impact",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-conditions-and-chains",
+      "kind": "stamp",
+      "chapter": "impact",
+      "title": "Conditions and chains",
+      "description": "Completed the practice case “Conditions and chains”.",
+      "art": "stamp-impact",
+      "requires": [
+        {
+          "case": "impact/conditions-and-chains",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-when-the-program-disagrees",
+      "kind": "stamp",
+      "chapter": "impact",
+      "title": "When the program rates it differently",
+      "description": "Completed the practice case “When the program rates it differently”.",
+      "art": "stamp-impact",
+      "requires": [
+        {
+          "case": "impact/when-the-program-disagrees",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-severity-calibrator",
+      "kind": "seal",
+      "chapter": "impact",
+      "title": "Severity Calibrator",
+      "description": "Completed every case in Impact & Severity.",
+      "art": "seal-impact",
+      "requires": [
+        {
+          "case": "impact/reading-the-guide",
+          "min_version": 1
+        },
+        {
+          "case": "impact/same-bug-different-impact",
+          "min_version": 1
+        },
+        {
+          "case": "impact/conditions-and-chains",
+          "min_version": 1
+        },
+        {
+          "case": "impact/when-the-program-disagrees",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-field-guide",
+      "kind": "final",
+      "chapter": null,
+      "title": "Field Guide",
+      "description": "Completed every case in the first three chapters: Scope & Consent, Report Craft and Disclosure Stewardship.",
+      "art": "seal-field-guide",
+      "requires": [
+        {
+          "case": "scope/in-or-out",
+          "min_version": 1
+        },
+        {
+          "case": "scope/exclusion-list",
+          "min_version": 1
+        },
+        {
+          "case": "scope/when-to-stop",
+          "min_version": 1
+        },
+        {
+          "case": "scope/ask-dont-assume",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/observed-vs-assumed",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/reproducible-steps",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/just-enough-evidence",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/impact-in-plain-words",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/ai-assisted-findings",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/who-may-know",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/asking-to-publish",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/coordinating-a-fix",
+          "min_version": 1
+        },
+        {
+          "case": "disclosure/outside-the-program",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    }
+  ]
+}

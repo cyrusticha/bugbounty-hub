@@ -1,0 +1,179 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BugBounty Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.9/css/bootstrap.min.css' %}">
+  {# The ?v= value changes whenever app.css changes, so browsers never keep an old copy. #}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=5">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg bg-dark site-nav" data-bs-theme="dark" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'core:home' %}"><img src="{% static 'img/favicon.svg' %}" alt="" width="28" height="28">BugBounty Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto">
+            {% block nav_items %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'core:home' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %}
+                 href="{% url 'core:home' %}">Home</a>
+            </li>
+            {% if not user.is_staff and not user.is_superuser %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'programs:directory' or request.resolver_match.view_name == 'programs:detail' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'programs:directory' %}aria-current="page"{% endif %}
+                 href="{% url 'programs:directory' %}">Programs</a>
+            </li>
+            {% endif %}
+            {% if user.is_authenticated and not user.is_staff and not user.is_superuser %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'dashboards:researcher' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'dashboards:researcher' %}aria-current="page"{% endif %}
+                 href="{% url 'dashboards:researcher' %}">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.app_name == 'reports' and request.resolver_match.url_name|slice:':6' != 'triage' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'reports:mine' %}aria-current="page"{% endif %}
+                 href="{% url 'reports:mine' %}">My reports</a>
+            </li>
+            {% if journey_nav.visible %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.app_name == 'journey' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'journey:home' %}aria-current="page"{% endif %}
+                 href="{% url 'journey:home' %}">Journey</a>
+            </li>
+            {% endif %}
+            {% endif %}
+            {% if user.is_staff or user.is_superuser %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'dashboards:platform' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'dashboards:platform' %}aria-current="page"{% endif %}
+                 href="{% url 'dashboards:platform' %}">Admin dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.url_name|slice:':13' == 'admin_dispute' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'reports:admin_disputes' %}aria-current="page"{% endif %}
+                 href="{% url 'reports:admin_disputes' %}">Disputes</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle{% if request.resolver_match.app_name == 'platform_admin' %} active{% endif %}"
+                 href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administration</a>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item" href="{% url 'platform_admin:users' %}">Users</a></li>
+                <li><a class="dropdown-item" href="{% url 'platform_admin:organizations' %}">Organizations</a></li>
+                <li><a class="dropdown-item" href="{% url 'platform_admin:programs' %}">Programs</a></li>
+                <li><a class="dropdown-item" href="{% url 'platform_admin:reports' %}">Reports</a></li>
+                <li><a class="dropdown-item" href="{% url 'platform_admin:categories' %}">Categories</a></li>
+                <li><a class="dropdown-item" href="{% url 'platform_admin:audit' %}">Audit log</a></li>
+                {% if journey_nav.admin %}<li><a class="dropdown-item" href="{% url 'journey:admin_metrics' %}">Practice Journey</a></li>{% endif %}
+                {% if showcase_nav.admin %}<li><a class="dropdown-item" href="{% url 'showcase:admin' %}">Recognition</a></li>{% endif %}
+              </ul>
+            </li>
+            {% endif %}
+            {% endblock %}
+            {% if org_nav.organization %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle{% if request.resolver_match.app_name == 'organizations' or request.resolver_match.url_name|slice:':6' == 'triage' or request.resolver_match.url_name|slice:':5' == 'edit_' or request.resolver_match.view_name == 'programs:manage' or request.resolver_match.view_name == 'programs:create' %} active{% endif %}"
+                 href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Organization</a>
+              <ul class="dropdown-menu dropdown-menu-lg-end">
+                <li><a class="dropdown-item{% if request.resolver_match.view_name == 'organizations:overview' %} active{% endif %}"
+                       {% if request.resolver_match.view_name == 'organizations:overview' %}aria-current="page"{% endif %}
+                       href="{% url 'organizations:overview' %}">Overview</a></li>
+                <li><a class="dropdown-item{% if request.resolver_match.view_name == 'organizations:profile' %} active{% endif %}"
+                       {% if request.resolver_match.view_name == 'organizations:profile' %}aria-current="page"{% endif %}
+                       href="{% url 'organizations:profile' %}">Organization profile</a></li>
+                <li><a class="dropdown-item{% if request.resolver_match.app_name == 'programs' and request.resolver_match.view_name != 'programs:directory' and request.resolver_match.view_name != 'programs:detail' %} active{% endif %}"
+                       {% if request.resolver_match.view_name == 'programs:manage' %}aria-current="page"{% endif %}
+                       href="{% url 'programs:manage' %}">Manage programs</a></li>
+                <li><a class="dropdown-item{% if request.resolver_match.url_name|slice:':6' == 'triage' %} active{% endif %}"
+                       {% if request.resolver_match.view_name == 'reports:triage' %}aria-current="page"{% endif %}
+                       href="{% url 'reports:triage' %}">Triage queue</a></li>
+                {% if feedback_nav.enabled %}<li><a class="dropdown-item{% if request.resolver_match.app_name == 'feedback' and request.resolver_match.url_name|slice:':8' == 'template' %} active{% endif %}"
+                       {% if request.resolver_match.view_name == 'feedback:templates' %}aria-current="page"{% endif %}
+                       href="{% url 'feedback:templates' %}">Coaching templates</a></li>{% endif %}
+              </ul>
+            </li>
+            {% elif org_nav.can_create %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'organizations:create' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'organizations:create' %}aria-current="page"{% endif %}
+                 href="{% url 'organizations:create' %}">Create organization</a>
+            </li>
+            {% endif %}
+            {% if user.is_authenticated %}
+            {% if feedback_nav.enabled %}
+            <li class="nav-item">
+              <a class="nav-link nav-notifications{% if request.resolver_match.view_name == 'feedback:notifications' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'feedback:notifications' %}aria-current="page"{% endif %}
+                 href="{% url 'feedback:notifications' %}"><svg class="nav-bell" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg><span class="nav-bell-label">Notifications</span>{% if feedback_nav.unread %} <span class="badge rounded-pill text-bg-warning">{{ feedback_nav.unread_label }}<span class="visually-hidden"> new</span></span>{% endif %}</a>
+            </li>
+            {% endif %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'accounts:profile' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'accounts:profile' %}aria-current="page"{% endif %}
+                 href="{% url 'accounts:profile' %}">Profile <span class="text-body-secondary">· {{ user.display_name }}</span></a>
+            </li>
+            <li class="nav-item">
+              <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="nav-link btn btn-link">Sign out</button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'accounts:login' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'accounts:login' %}aria-current="page"{% endif %}
+                 href="{% url 'accounts:login' %}">Sign in</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link{% if request.resolver_match.view_name == 'accounts:register' %} active{% endif %}"
+                 {% if request.resolver_match.view_name == 'accounts:register' %}aria-current="page"{% endif %}
+                 href="{% url 'accounts:register' %}">Register</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  {% if messages %}
+  <div class="container mt-3" role="status">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main id="main" class="container flex-grow-1 py-4" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer mt-auto py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3 small">
+      <div>
+        <p class="footer-brand mb-1">BugBounty Hub</p>
+        <p class="mb-0">Only assets listed as in scope in a published program are authorized for testing.</p>
+      </div>
+      <p class="mb-0 align-self-md-end">Local demonstration platform · <a href="{% url 'programs:directory' %}">Browse programs</a></p>
+    </div>
+  </footer>
+
+  <script src="{% static 'vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js' %}" nonce="{{ CSP_NONCE }}" defer></script>
+  <script src="{% static 'js/app.js' %}?v=2" nonce="{{ CSP_NONCE }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Organization profile · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3">
+  <div class="col-md-8 col-lg-6 form-panel">
+    <h1 class="h3 mb-3">Organization profile</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-primary">Save organization profile</button>
+      <a class="btn btn-outline-secondary ms-2" href="{% url 'organizations:overview' %}">Back to overview</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

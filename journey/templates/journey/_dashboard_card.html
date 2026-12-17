@@ -1,0 +1,23 @@
+{% load journey %}{% if show %}
+<section class="content-section journey-card" aria-labelledby="journey-card-heading">
+  <div class="section-title">
+    <h2 class="h5 mb-0" id="journey-card-heading">Practice Journey</h2>
+    <a class="small" href="{% url 'journey:home' %}">Open your Field Guide</a>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-3">
+    <div class="flex-grow-1">
+      <progress class="journey-progress" max="{{ overview.total }}" value="{{ overview.done }}" aria-label="Practice cases completed: {{ overview.done }} of {{ overview.total }}"></progress>
+      <p class="small text-body-secondary mb-0 mt-1">{{ overview.done }} of {{ overview.total }} practice cases · {{ overview.earned|length }} milestone{{ overview.earned|length|pluralize }} earned{% if latest %} · latest: {{ latest.milestone.title }}{% endif %}</p>
+    </div>
+    {% if overview.next_case %}<a class="btn btn-outline-primary btn-sm" href="{{ overview.next_case.case|case_url }}">{% if overview.done %}Continue{% else %}Start{% endif %}: {{ overview.next_case.case.title }}</a>
+    {% else %}<span class="badge text-bg-success">All cases completed</span>{% endif %}
+  </div>
+  {% if suggestion %}
+  <p class="small journey-suggestion mt-3 mb-0"><strong>Suggested next practice:</strong> <a href="{{ suggestion.case|case_url }}">{{ suggestion.case.title }}</a> <span class="text-body-secondary">· related to {{ suggestion.reference }}, marked {{ suggestion.status }}</span></p>
+  {% endif %}
+  {% if overview.pinned %}
+  <ul class="journey-goal-list mt-3 mb-0">{% for state in overview.pinned %}{% include "journey/_goal.html" %}{% endfor %}</ul>
+  {% endif %}
+  <p class="small text-body-secondary mt-2 mb-0">Private practice: nobody else sees this. <a href="{% url 'journey:settings' %}">Hide it</a></p>
+</section>
+{% endif %}

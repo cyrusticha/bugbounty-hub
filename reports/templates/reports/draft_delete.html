@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete draft · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center pt-md-3"><div class="col-lg-7 form-panel">
+  <h1 class="h3">Delete this draft?</h1>
+  <p>“{{ report.display_title }}” for {{ report.program.title }} will be permanently deleted.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete draft</button>
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'reports:edit_draft' report.pk %}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

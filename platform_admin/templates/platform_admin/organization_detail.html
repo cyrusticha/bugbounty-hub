@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ organization.name }} · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small mb-1"><a href="{% url 'platform_admin:organizations' %}">Organizations</a></p>
+<h1 class="h3">{{ organization.name }}</h1>
+<p>{{ organization.description|linebreaksbr }}</p>
+<dl class="row">
+  <dt class="col-sm-3">Website</dt><dd class="col-sm-9">{{ organization.website|default:"Not set" }}</dd>
+  <dt class="col-sm-3">Owner</dt><dd class="col-sm-9">{% for m in owners %}<a href="{% url 'platform_admin:user' m.user.pk %}">{{ m.user.display_name }}</a> ({{ m.user.email }}){% endfor %}</dd>
+  <dt class="col-sm-3">Reports received</dt><dd class="col-sm-9">{{ report_count }}</dd>
+</dl>
+<h2 class="h5">Programs</h2>
+<ul class="list-unstyled">{% for program in programs %}<li><a href="{% url 'platform_admin:program' program.pk %}">{{ program.title }}</a> {% include "programs/_status_badge.html" %}{% if program.is_suspended %} <span class="badge text-bg-danger">Suspended</span>{% endif %} · {{ program.report_count }} report{{ program.report_count|pluralize }}</li>{% empty %}<li class="text-body-secondary">No programs.</li>{% endfor %}</ul>
+{% endblock %}

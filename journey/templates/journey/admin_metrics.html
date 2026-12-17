@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Practice Journey · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Practice Journey</h1>
+<p class="small text-body-secondary">Totals across all researchers. By design (decision D6) there is no per-researcher view: practice progress is private to each researcher.</p>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Researchers practising</p><p class="h3 mb-0">{{ metrics.participants }}</p></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Completed at least one case</p><p class="h3 mb-0">{{ metrics.completers }}</p></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Case completions</p><p class="h3 mb-0">{{ metrics.completions }}</p></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Chose to hide it</p><p class="h3 mb-0">{{ metrics.hidden }}</p></div></div></div>
+</div>
+<div class="table-responsive"><table class="table table-sm align-middle">
+  <caption class="small">Researchers who started and completed each published case (any version).</caption>
+  <thead><tr><th scope="col">Chapter</th><th scope="col">Case</th><th scope="col" class="text-end">Started</th><th scope="col" class="text-end">Completed</th></tr></thead>
+  <tbody>{% for row in metrics.cases %}
+    <tr><td class="small">{{ row.chapter.title }}</td><td>{{ row.case.title }} <span class="small text-body-secondary">v{{ row.case.version }}</span></td><td class="text-end">{{ row.started }}</td><td class="text-end">{{ row.completed }}</td></tr>
+  {% empty %}<tr><td colspan="4">No practice cases are published yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+<section class="content-section mt-4" aria-labelledby="pilot-heading">
+  <h2 class="h5" id="pilot-heading">Pilot indicators</h2>
+  <p class="small text-body-secondary">Platform-wide shares of triage decisions, to check that report quality is no worse while the Journey runs. Aggregates only: no researcher is identified. Small numbers swing widely, so compare over several months.</p>
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <caption class="small">Share of all triage decisions in each period that were each outcome.</caption>
+    <thead><tr><th scope="col">Period</th><th scope="col" class="text-end">Decisions</th>{% for name, count, share in pilot.0.shares %}<th scope="col" class="text-end">{{ name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for period in pilot %}
+      <tr><th scope="row" class="fw-normal">{{ period.label }} <span class="small text-body-secondary">({{ period.start|date:"j M" }} to {{ period.end|date:"j M Y" }})</span></th><td class="text-end">{{ period.total }}</td>
+      {% for name, count, share in period.shares %}<td class="text-end">{% if share is None %}–{% else %}{{ share }}% <span class="small text-body-secondary">({{ count }})</span>{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

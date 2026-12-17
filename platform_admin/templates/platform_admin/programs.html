@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Programs · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Programs</h1>
+{% include "platform_admin/_search.html" %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Program</th><th scope="col">Organization</th><th scope="col">Status</th><th scope="col">Created</th></tr></thead>
+  <tbody>{% for program in page %}
+    <tr><td><a href="{% url 'platform_admin:program' program.pk %}">{{ program.title }}</a></td><td>{{ program.organization.name }}</td>
+      <td>{% include "programs/_status_badge.html" %}{% if program.is_suspended %} <span class="badge text-bg-danger">Suspended</span>{% endif %}</td><td class="small">{{ program.created_at|date:"j M Y" }}</td></tr>
+  {% empty %}<tr><td colspan="4">No programs match.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "reports/_pagination.html" %}
+{% endblock %}

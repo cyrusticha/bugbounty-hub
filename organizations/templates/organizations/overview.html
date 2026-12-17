@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ organization.name }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ organization.name }}</h1>
+  <a class="btn btn-outline-secondary" href="{% url 'organizations:profile' %}">Edit organization profile</a>
+</div>
+
+{% load money %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Reports received</p><p class="h3 mb-0">{{ report_total }}</p></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Open</p><p class="h3 mb-0">{{ open_total }}</p><a class="small" href="{% url 'reports:triage' %}?status=open">Triage queue</a></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Waiting for a first response</p><p class="h3 mb-0">{{ waiting.count }}</p></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card stat-tile h-100"><div class="card-body"><p class="small text-body-secondary mb-1">Recorded awards</p>
+    {% for award in awards %}<p class="h6 mb-0">{{ award.total|money:award.currency }}</p>{% empty %}<p class="h6 mb-0">None yet</p>{% endfor %}
+    {% if open_disputes %}<p class="small text-warning-emphasis mb-0">{{ open_disputes }} open dispute{{ open_disputes|pluralize }}</p>{% endif %}
+  </div></div></div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="org-status-heading"><h2 class="h5" id="org-status-heading">Reports by status</h2>
+      {% include "dashboards/_counts.html" with counts=by_status %}
+      <h2 class="h5 mt-3">By final severity</h2>
+      {% include "dashboards/_counts.html" with counts=by_severity %}
+      <p class="small text-body-secondary mt-1 mb-0">{{ unrated }} without a final severity yet.</p>
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="content-section" aria-labelledby="org-metrics-heading"><h2 class="h5" id="org-metrics-heading">Response times</h2>
+      {% include "dashboards/_metrics.html" %}
+    </section>
+  </div>
+</div>
+{% if program_rows %}
+<section class="content-section" aria-labelledby="per-program-heading">
+  <h2 class="h5" id="per-program-heading">By program</h2>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th scope="col">Program</th><th scope="col">Status</th><th scope="col" class="text-end">Reports</th><th scope="col" class="text-end">Open</th><th scope="col">Median first response</th><th scope="col">Breakdown</th></tr></thead>
+      <tbody>
+        {% load durations %}
+        {% for row in program_rows %}
+        <tr>
+          <td><a href="{% url 'programs:edit_details' row.program.slug %}">{{ row.program.title }}</a></td>
+          <td>{% include "programs/_status_badge.html" with program=row.program %}</td>
+          <td class="text-end">{{ row.total }}</td>
+          <td class="text-end">{{ row.open }}</td>
+          <td>{{ row.metrics.first_response.median|duration }}</td>
+          <td class="small">{% for value, label, count in row.by_status %}{{ label }} {{ count }}{% if not forloop.last %} · {% endif %}{% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="card" aria-labelledby="about-heading">
+      <div class="card-body">
+        <h2 class="h5 card-title" id="about-heading">About</h2>
+        <p class="card-text">{{ organization.description|linebreaksbr }}</p>
+        <dl class="mb-0">
+          <dt>Website</dt>
+          <dd>{% if organization.website %}<a href="{{ organization.website }}" rel="noopener noreferrer nofollow">{{ organization.website }}</a>{% else %}<span class="text-body-secondary">Not set</span>{% endif %}</dd>
+          <dt>Your role</dt>
+          <dd>Owner</dd>
+          <dt>Created</dt>
+          <dd>{{ organization.created_at|date:"j F Y" }}</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card" aria-labelledby="programs-heading">
+      <div class="card-body">
+        <h2 class="h5 card-title" id="programs-heading">Programs</h2>
+        {% with programs=organization.programs.all %}
+        {% if programs %}
+        <ul class="list-unstyled mb-3">
+          {% for program in programs|slice:":5" %}
+          <li class="mb-1">
+            <a href="{% url 'programs:edit_details' program.slug %}">{{ program.title }}</a>
+            {% include "programs/_status_badge.html" %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="card-text text-body-secondary">No programs yet.</p>
+        {% endif %}
+        {% endwith %}
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'programs:manage' %}">Manage programs</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

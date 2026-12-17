@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Programs · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">Bug bounty programs</h1>
+  <p class="text-body-secondary mb-0">Test only the assets a program lists as in scope, and follow its rules.</p>
+</div>
+
+<div class="row g-4">
+  <aside class="col-lg-3">
+    <form method="get" class="card card-body filter-panel" role="search" aria-label="Search and filter programs" novalidate>
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "includes/form_field.html" with field=form.q %}
+      {% include "includes/form_field.html" with field=form.asset_type %}
+      {% include "includes/form_field.html" with field=form.rewards %}
+      {% include "includes/form_field.html" with field=form.currency %}
+      {% include "includes/form_field.html" with field=form.min_reward %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
+        <a class="btn btn-outline-secondary" href="{% url 'programs:directory' %}">Clear</a>
+      </div>
+    </form>
+  </aside>
+
+  <div class="col-lg-9">
+    <p class="small text-body-secondary" role="status">{{ page.paginator.count }} program{{ page.paginator.count|pluralize }} found.</p>
+    {% if page.object_list %}
+    <div class="row row-cols-1 row-cols-md-2 g-3 mb-3">
+      {% for program in page %}<div class="col">{% include "programs/_program_card.html" with level=2 %}</div>{% endfor %}
+    </div>
+    {% else %}
+    <div class="card card-body"><p class="mb-0">No programs match. Try fewer filters.</p></div>
+    {% endif %}
+
+    {% if page.paginator.num_pages > 1 %}
+    <nav aria-label="Program pages">
+      <ul class="pagination">
+        {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">Previous</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ page.number }} of {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}">Next</a></li>{% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

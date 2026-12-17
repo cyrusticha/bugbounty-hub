@@ -1,0 +1,6 @@
+<ol class="list-unstyled small mb-0">
+  {% for change in history %}
+  <li class="mb-2"><strong>{{ change.get_to_status_display }}</strong> · {{ change.created_at|date:"j M Y, H:i" }} · {{ change.actor.display_name }}{% if change.reason %}<br><span class="text-body-secondary">{{ change.reason|linebreaksbr }}</span>{% endif %}</li>
+  {% empty %}<li>No history yet.</li>
+  {% endfor %}
+</ol>

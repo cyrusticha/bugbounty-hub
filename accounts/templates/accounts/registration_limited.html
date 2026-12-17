@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Try again later · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center pt-md-3"><div class="col-lg-7 form-panel">
+  <h1 class="h3">Too many new accounts</h1>
+  <p>Several accounts were created from your network recently, so new registrations are paused for a while. Please try again in an hour.</p>
+  <a class="btn btn-outline-primary" href="{% url 'accounts:login' %}">Sign in to an existing account</a>
+</div></div>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load money durations journey %}
+{% block title %}{{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% if preview %}
+<div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+  <span>Preview: this is how researchers see the program{% if program.is_draft %} once it is published. Draft programs are visible only to you{% endif %}.</span>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'programs:edit_details' program.slug %}">Back to editing</a>
+</div>
+{% endif %}
+{% if program.status == "closed" %}
+<div class="alert alert-secondary" role="status"><strong>Closed.</strong> This program no longer accepts reports. Its page stays available so researchers can follow their existing reports.</div>
+{% elif program.status == "paused" %}
+<div class="alert alert-warning" role="status"><strong>Paused.</strong> This program is not accepting new reports at the moment.</div>
+{% endif %}
+
+<header class="program-header mb-4">
+  <div class="d-flex flex-column flex-md-row gap-3 align-items-md-start justify-content-between">
+    <div class="d-flex gap-3">
+      <span class="org-avatar org-avatar-lg" aria-hidden="true">{{ program.organization.name|slice:":1"|upper }}</span>
+      <div>
+        <p class="text-body-secondary small mb-1">{{ program.organization.name }} · {{ program.get_program_type_display }}</p>
+        <h1 class="h2 mb-2">{{ program.title }}</h1>
+        <p class="lead mb-2">{{ program.summary }}</p>
+        {% if not program.is_draft %}<p class="small text-body-secondary mb-0">Revision {{ program.current_revision }} · published {{ program.published_at|date:"j M Y" }}{% if not preview %} · median time to first response: {% if median_first_response %}{{ median_first_response|duration }}{% else %}no responses yet{% endif %}{% endif %}</p>{% endif %}
+      </div>
+    </div>
+    {% if not preview %}
+    <div class="flex-shrink-0">
+      {% if not user.is_authenticated %}
+      {% if program.status == "published" %}<a class="btn btn-primary btn-lg" href="{% url 'accounts:login' %}?next={% url 'reports:create' program.slug %}">Sign in to submit a report</a>{% endif %}
+      {% elif report_refusal %}
+      <p class="small text-body-secondary mb-0">{{ report_refusal }}</p>
+      {% else %}
+      <a class="btn btn-primary btn-lg" href="{% url 'reports:create' program.slug %}">Submit report</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</header>
+{% if not preview %}{% journey_scope_glance program in_scope_assets out_of_scope_assets %}{% endif %}
+<div class="alert alert-warning" role="note"><strong>Authorized testing only.</strong> Only the in-scope assets listed below may be tested, and only within this program's rules. Everything else is out of scope.</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="content-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this program</h2>
+      <p>{{ program.description|linebreaksbr }}</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="scope-heading">
+      <h2 id="scope-heading">In scope</h2>
+      {% if in_scope_assets %}
+      <div class="table-responsive mb-0">
+        <table class="table table-sm align-middle">
+          <thead><tr><th scope="col">Asset</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            {% for asset in in_scope_assets %}
+            <tr><td><code>{{ asset.identifier }}</code></td><td>{{ asset.get_asset_type_display }}</td><td class="small">{{ asset.notes|linebreaksbr }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}<p class="text-body-secondary">No in-scope assets listed.</p>{% endif %}
+      {% if out_of_scope_assets %}
+      <h3 class="h6 mt-3">Explicitly out of scope</h3>
+      <ul>
+        {% for asset in out_of_scope_assets %}<li><code>{{ asset.identifier }}</code> ({{ asset.get_asset_type_display }}){% if asset.notes %}: {{ asset.notes }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="content-section" aria-labelledby="exclusions-heading">
+      <h2 id="exclusions-heading">Exclusions</h2>
+      <p>{{ program.exclusions|linebreaksbr|default:"Not provided." }}</p>
+    </section>
+    <section class="content-section" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Testing rules</h2>
+      <p>{{ program.testing_rules|linebreaksbr|default:"Not provided." }}</p>
+    </section>
+    <section class="content-section" aria-labelledby="disclosure-heading">
+      <h2 id="disclosure-heading">Disclosure policy</h2>
+      <p>{{ program.disclosure_policy|linebreaksbr|default:"Not provided." }}</p>
+    </section>
+    {% if program.eligibility %}
+    <section class="content-section" aria-labelledby="eligibility-heading">
+      <h2 id="eligibility-heading">Eligibility</h2>
+      <p>{{ program.eligibility|linebreaksbr }}</p>
+    </section>
+    {% endif %}
+    {% if program.safe_harbor %}
+    <section class="content-section" aria-labelledby="safe-harbor-heading">
+      <h2 id="safe-harbor-heading">Safe harbor</h2>
+      <p>{{ program.safe_harbor|linebreaksbr }}</p>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="col-lg-4" aria-labelledby="rewards-heading">
+    <div class="card sticky-aside">
+      <div class="card-body">
+        <h2 class="h5 card-title" id="rewards-heading">Rewards</h2>
+        {% if tiers %}
+        <table class="table table-sm mb-2">
+          <thead><tr><th scope="col">Severity</th><th scope="col" class="text-end">Range</th></tr></thead>
+          <tbody>
+            {% for tier in tiers %}
+            <tr><td>{{ tier.get_severity_display }}</td><td class="text-end">{{ tier.min_amount_minor|money:tier.currency }} – {{ tier.max_amount_minor|money:tier.currency }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="small">This program lists no monetary reward ranges.</p>
+        {% endif %}
+        {% if program.reward_terms %}<p class="small mb-2">{{ program.reward_terms|linebreaksbr }}</p>{% endif %}
+        <p class="small text-body-secondary mb-0">Rewards are decided by the organization and recorded on the platform. The platform does not handle payments.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

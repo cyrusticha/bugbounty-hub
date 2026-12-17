@@ -1,0 +1,22 @@
+{% load journey %}{% if show %}
+<details class="journey-tips mb-3" data-journey-tips>
+  <summary>Report craft tips and a quick self-check</summary>
+  <ul class="small mt-2">
+    <li><strong>Observed, not assumed.</strong> Describe what you saw happen; label anything you could not confirm.</li>
+    <li><strong>Steps someone else can follow.</strong> Numbered, starting from a clean state, with the exact asset and account type.</li>
+    <li><strong>Just enough evidence.</strong> Show the issue once, with placeholder or test data. Never paste real personal data, passwords or tokens.</li>
+    <li><strong>Impact in plain words.</strong> Who could do what to whom, and what stops it being worse.</li>
+    <li><strong>AI-assisted findings.</strong> Reproduce every claim yourself before reporting it, and remove details you could not verify.</li>
+  </ul>
+  <fieldset class="journey-selfcheck">
+    <legend class="small fw-semibold">Self-check (only for you; nothing here is saved or sent)</legend>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="sc-scope" data-journey-check><label class="form-check-label small" for="sc-scope">The affected asset is listed as in scope, and I followed the program's rules.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="sc-steps" data-journey-check><label class="form-check-label small" for="sc-steps">Someone who has never seen this issue could follow my steps.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="sc-observed" data-journey-check><label class="form-check-label small" for="sc-observed">I separated what I observed from what I assume.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="sc-data" data-journey-check><label class="form-check-label small" for="sc-data">My evidence contains no real personal data, passwords or tokens.</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="sc-severity" data-journey-check><label class="form-check-label small" for="sc-severity">My suggested severity matches the impact I can show.</label></div>
+    <p class="small text-body-secondary mb-0 mt-1" aria-live="polite" data-journey-check-count></p>
+  </fieldset>
+  {% if practice %}<p class="small mb-0 mt-2"><a href="{{ practice|case_url }}">Practise report craft</a> in your private Field Guide.</p>{% endif %}
+</details>
+{% endif %}

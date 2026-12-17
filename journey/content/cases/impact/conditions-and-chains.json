@@ -1,0 +1,98 @@
+{
+  "key": "impact/conditions-and-chains",
+  "chapter": "impact",
+  "order": 3,
+  "version": 1,
+  "status": "published",
+  "title": "Conditions and chains",
+  "summary": "What has to be true for an attack to work, and claiming only what you showed.",
+  "organisation": "Brightwater Energy (fictional)",
+  "brief": {
+    "program": "Brightwater customer portal program",
+    "in_scope": [
+      "portal.brightwater.example: customer accounts and shared household pages"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only accounts you registered yourself, and households made only of your own accounts.",
+      "Script injection that only runs in your own session is not accepted.",
+      "Severity guide: Low means only your own account is affected, or non-sensitive information is shown. Medium means other users' actions or non-personal data are affected. High means other users' personal or payment data is exposed or changed. Critical means any account or the whole service can be taken over with no action by the victim."
+    ]
+  },
+  "situation": "The account nickname field runs any script typed into it. On your profile page only you see it. The nickname is also shown on the household page, which other members of the same household can see. Joining a household requires an invitation from its owner.",
+  "questions": [
+    {
+      "id": "self",
+      "prompt": "If the script only ran on your own profile page, how would you treat it?",
+      "options": [
+        {
+          "id": "not-reportable",
+          "text": "Not reportable here: only your own session is affected, and the rules exclude that.",
+          "correct": true,
+          "explanation": "Impact needs a victim other than yourself. The program says so explicitly."
+        },
+        {
+          "id": "high",
+          "text": "High: script injection is always serious.",
+          "correct": false,
+          "explanation": "A script that only runs for you can't harm anyone else. The label alone isn't the impact."
+        },
+        {
+          "id": "medium",
+          "text": "Medium, and add a note that it might be worse somewhere else.",
+          "correct": false,
+          "explanation": "Speculation isn't impact. Report it only if you show it affecting someone else."
+        }
+      ]
+    },
+    {
+      "id": "condition",
+      "prompt": "It also runs for other household members, who must be invited first. How should that condition shape your report?",
+      "options": [
+        {
+          "id": "state-it",
+          "text": "Report it, state the invitation condition plainly, and suggest a level that reflects it.",
+          "correct": true,
+          "explanation": "Conditions affect exploitability. Saying so openly makes your suggestion believable and saves triage time."
+        },
+        {
+          "id": "ignore",
+          "text": "Leave the condition out: it's still script injection affecting other users.",
+          "correct": false,
+          "explanation": "Hiding a limiting condition overstates the risk, and the team will find it anyway."
+        },
+        {
+          "id": "drop",
+          "text": "Don't report it: an invitation is needed, so it can't matter.",
+          "correct": false,
+          "explanation": "A condition limits impact; it doesn't remove it. Household members can still be harmed."
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "prompt": "You suspect a second flaw could let anyone add themselves to a household, but you haven't shown it. What do you claim?",
+      "options": [
+        {
+          "id": "shown",
+          "text": "Claim what you showed. Mention the possible chain as unverified, or confirm it within the rules using only your own accounts first.",
+          "correct": true,
+          "explanation": "Severity should rest on what was demonstrated. Unverified chains can be mentioned, clearly labelled."
+        },
+        {
+          "id": "full-chain",
+          "text": "Rate it as if the full chain works: anyone could attack any household.",
+          "correct": false,
+          "explanation": "That rating depends on a step you haven't shown. If the step fails, your report loses credibility."
+        },
+        {
+          "id": "hide",
+          "text": "Say nothing about the possible chain.",
+          "correct": false,
+          "explanation": "A clearly labelled possibility can help the team. The point is not to rate it as proven."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Exploitability is part of severity. State every condition an attack needs, and rate what you demonstrated, not what might be possible."
+}

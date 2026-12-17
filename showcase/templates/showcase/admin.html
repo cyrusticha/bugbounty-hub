@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Recognition · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Curated recognition</h1>
+<p class="text-body-secondary">Recognition celebrates learning, quality and responsible conduct. It is never based on severity, volume, rewards or speed, and nothing is ranked. Citations may appear on a researcher's showcase if they choose to publish it, so write them in general terms: no report references, vulnerability details or organisation names.</p>
+
+<section class="content-section" aria-labelledby="pending-heading">
+  <h2 class="h5" id="pending-heading">Nominations waiting for review ({{ pending|length }})</h2>
+  {% for nomination, recognition, form in pending %}
+  <article class="border rounded p-3 mb-3">
+    <p class="mb-1"><strong>{{ recognition.title|default:nomination.key }}</strong> for {{ nomination.researcher.display_name }}</p>
+    <p class="small text-body-secondary mb-2">Nominated by {{ nomination.organization.name }} on {{ nomination.created_at|date:"j M Y" }} · report {{ nomination.report.reference }}</p>
+    <p class="small mb-2"><span class="text-body-secondary">Private reason:</span> {{ nomination.reason }}</p>
+    <form method="post" novalidate class="mb-2">
+      {% csrf_token %}
+      <input type="hidden" name="nomination" value="{{ nomination.pk }}">
+      {% include "includes/form_errors.html" %}
+      {% include "includes/form_field.html" with field=form.citation %}
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-success btn-sm" type="submit" name="action" value="award">Award</button>
+        <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="decline">Decline</button>
+      </div>
+    </form>
+  </article>
+  {% empty %}
+  <p class="text-body-secondary mb-0">No nominations are waiting.</p>
+  {% endfor %}
+</section>
+
+<section class="content-section" aria-labelledby="direct-heading">
+  <h2 class="h5" id="direct-heading">Award directly</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="direct">
+    {% include "includes/form_errors.html" with form=direct_form %}
+    {% include "includes/form_field.html" with field=direct_form.email %}
+    {% include "includes/form_field.html" with field=direct_form.key %}
+    {% include "includes/form_field.html" with field=direct_form.citation %}
+    <button class="btn btn-primary btn-sm" type="submit">Award recognition</button>
+  </form>
+</section>
+
+<section class="content-section" aria-labelledby="awards-heading">
+  <h2 class="h5" id="awards-heading">Recent awards</h2>
+  {% if awards %}
+  <div class="table-responsive"><table class="table table-sm align-middle">
+    <thead><tr><th scope="col">Researcher</th><th scope="col">Recognition</th><th scope="col">Awarded</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for award in awards %}
+      <tr>
+        <td>{{ award.user.display_name }}</td>
+        <td>{{ award.title }}</td>
+        <td>{{ award.awarded_at|date:"j M Y" }}</td>
+        <td>{% if award.is_active %}Active{% else %}Withdrawn {{ award.revoked_at|date:"j M Y" }}{% endif %}</td>
+        <td>{% if award.is_active %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="revoke"><input type="hidden" name="award" value="{{ award.pk }}"><button class="btn btn-link btn-sm text-danger p-0" type="submit">Withdraw</button></form>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="text-body-secondary mb-0">No recognition has been awarded yet.</p>{% endif %}
+</section>
+
+{% if decided %}
+<section class="content-section" aria-labelledby="decided-heading">
+  <h2 class="h5" id="decided-heading">Recently decided nominations</h2>
+  <ul class="small mb-0">
+    {% for nomination in decided %}<li>{{ nomination.get_status_display }}: {{ nomination.title }} for {{ nomination.researcher.display_name }} ({{ nomination.organization.name }}), {{ nomination.decided_at|date:"j M Y" }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="content-section" aria-labelledby="catalogue-heading">
+  <h2 class="h5" id="catalogue-heading">Catalogue</h2>
+  <dl class="small mb-0">
+    {% for item in catalogue %}<dt>{{ item.title }}{% if not item.is_open %} <span class="badge text-bg-secondary">Retired</span>{% endif %}{% if not item.nominable %} <span class="badge text-bg-light border">Administrators only</span>{% endif %}</dt><dd>{{ item.description }}</dd>{% endfor %}
+  </dl>
+</section>
+{% endblock %}

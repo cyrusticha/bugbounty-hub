@@ -1,0 +1,20 @@
+{% load money %}
+<section class="content-section" aria-labelledby="reward-heading">
+  <h2 class="h6" id="reward-heading">Reward</h2>
+  {% if reward %}
+  <p class="mb-1">{% if reward.decision == "awarded" %}<strong>Awarded {{ reward.amount_minor|money:reward.currency }}</strong>{% else %}<strong>Not eligible</strong>{% endif %} <span class="small text-body-secondary">· {{ reward.decided_at|date:"j M Y" }}</span></p>
+  {% if reward.note %}<p class="small mb-0">{{ reward.note|linebreaksbr }}</p>{% endif %}
+  {% else %}<p class="small text-body-secondary mb-0">No reward decision yet.</p>{% endif %}
+</section>
+{% if disputes %}
+<section class="content-section" aria-labelledby="disputes-heading">
+  <h2 class="h6" id="disputes-heading">Disputes</h2>
+  {% for dispute in disputes %}
+  <div class="border rounded p-2 mb-2 small">
+    <p class="mb-1"><span class="badge {% if dispute.is_open %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ dispute.get_status_display }}</span> · opened {{ dispute.created_at|date:"j M Y" }}</p>
+    <p class="mb-1">{{ dispute.reason|linebreaksbr }}</p>
+    {% if not dispute.is_open %}<p class="mb-0"><strong>Outcome:</strong> {{ dispute.resolution|linebreaksbr }}{% if dispute.reopened %} The report was reopened.{% endif %}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

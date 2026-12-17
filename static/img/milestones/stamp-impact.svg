@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Impact and Severity stamp">
+<circle cx="60" cy="60" r="54" fill="#9f1239"/>
+<circle cx="60" cy="60" r="47" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="60" cy="60" r="38" fill="#f43f5e" opacity="0.35"/>
+<path d="M60 38v42M48 82h24M40 46h40" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M40 46l-8 16M40 46l8 16M80 46l-8 16M80 46l8 16" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M31 62a9 6 0 0 0 18 0zM71 62a9 6 0 0 0 18 0z" fill="#fff"/>
+</svg>

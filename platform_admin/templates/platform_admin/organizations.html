@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Organizations · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Organizations</h1>
+{% include "platform_admin/_search.html" %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Name</th><th scope="col" class="text-end">Programs</th><th scope="col">Created</th></tr></thead>
+  <tbody>{% for organization in page %}
+    <tr><td><a href="{% url 'platform_admin:organization' organization.pk %}">{{ organization.name }}</a></td><td class="text-end">{{ organization.program_count }}</td><td class="small">{{ organization.created_at|date:"j M Y" }}</td></tr>
+  {% empty %}<tr><td colspan="3">No organizations match.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "reports/_pagination.html" %}
+{% endblock %}

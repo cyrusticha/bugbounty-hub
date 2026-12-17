@@ -1,0 +1,17 @@
+{% load journey %}{% if show %}
+{% if note %}
+<section class="card mb-3 thanks-card" aria-labelledby="thanks-heading"><div class="card-body">
+  <h2 class="h5 card-title" id="thanks-heading">A note from {{ report.program.organization.name }}</h2>
+  <p class="mb-1">“{{ note.body }}”</p>
+  <p class="small text-body-secondary mb-0">{{ note.created_at|date:"j M Y" }} · Private to you</p>
+</div></section>
+{% endif %}
+{% if explanation %}
+<section class="content-section" aria-labelledby="outcome-heading">
+  <h2 class="h5" id="outcome-heading">About this outcome</h2>
+  <p class="small mb-2">{{ explanation }}</p>
+  {% if practice %}<p class="small mb-2">Related practice: <a href="{{ practice|case_url }}">{{ practice.title }}</a></p>{% endif %}
+  <p class="small mb-0"><a href="{% url 'feedback:outcomes' %}">All your report outcomes, explained</a></p>
+</section>
+{% endif %}
+{% endif %}

@@ -1,0 +1,52 @@
+{
+  "key": "verbose-error-page",
+  "version": 2,
+  "order": 3,
+  "status": "published",
+  "title": "Too much detail in an error page",
+  "summary": "Report a low-impact information disclosure without inflating it.",
+  "organisation": "Kestrel Freight (fictional)",
+  "brief": {
+    "program": "Kestrel Freight parcel tracking",
+    "in_scope": ["track.kestrelfreight.example"],
+    "out_of_scope": ["Customer accounts on other Kestrel sites", "Automated scanning"],
+    "rules": [
+      "Manual testing only.",
+      "Low-severity findings such as information disclosure are accepted when they include clear reproduction steps."
+    ]
+  },
+  "asset": "track.kestrelfreight.example",
+  "finding": "On track.kestrelfreight.example, you typed a tracking number containing letters where the site expects only digits.\n\nInstead of a friendly message, the page showed a detailed error: the name and exact version of the web framework, and an internal file path on the server.\n\nNothing else happened. You found no way to use this information to do anything further.",
+  "checks": [
+    {
+      "criterion": "evidence",
+      "section": "evidence",
+      "any": ["version", "file path", "internal path", "framework", "error page", "error message"],
+      "hint": "Describe what the error page revealed: the framework name and version, and an internal file path.",
+      "why": "Precise evidence lets the organisation find and fix the exact page."
+    },
+    {
+      "criterion": "impact",
+      "section": "impact",
+      "any": ["low impact", "low-impact", "low severity", "low-severity", "impact is low", "severity is low", "informational", "limited impact", "on its own", "by itself", "no direct", "did not find", "not demonstrate", "no way to"],
+      "hint": "Be honest that, on its own, this disclosure showed no direct harm.",
+      "why": "Accurate low-impact reports are valuable. Inflated ones damage trust and are often closed as not applicable."
+    },
+    {
+      "criterion": "remediation",
+      "section": "remediation",
+      "any": ["generic error", "custom error", "friendly", "debug", "log", "turn off", "disable"],
+      "hint": "Suggest showing a generic error page to visitors and keeping the details in server logs.",
+      "why": "The standard fix is simple; naming it helps the organisation act quickly."
+    }
+  ],
+  "model": {
+    "summary": "The tracking page on track.kestrelfreight.example shows a detailed error, including the web framework version and an internal file path, when a tracking number contains letters.",
+    "scope": "Asset: track.kestrelfreight.example, the tracking search. The tracking site is listed in scope, and the program rules accept low-severity information disclosure.",
+    "steps": "1. Open the tracking page on track.kestrelfreight.example.\n2. Enter a tracking number that contains letters, for example ABC123.\n3. Submit the search.\n4. Observe the detailed error page.",
+    "evidence": "The error page shows the web framework's name and exact version, and an internal file path on the server. I made the request manually, once.",
+    "impact": "On its own this is low-impact information disclosure: it tells an attacker which framework version is running, which could help them look for known issues in that version. I did not find or demonstrate any way to use this information further.",
+    "remediation": "Show a generic error page to visitors and keep detailed error information in server logs only. Check that debug output is turned off in production."
+  },
+  "takeaway": "Low-impact findings deserve clear, honest reports too. Say what it is, say what it is not, and let the organisation decide severity."
+}

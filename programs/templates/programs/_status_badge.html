@@ -1,0 +1,1 @@
+{% if program.status == "published" %}<span class="badge text-bg-success">Published</span>{% elif program.status == "paused" %}<span class="badge text-bg-warning">Paused</span>{% elif program.status == "closed" %}<span class="badge text-bg-dark">Closed</span>{% else %}<span class="badge text-bg-secondary">Draft</span>{% endif %}

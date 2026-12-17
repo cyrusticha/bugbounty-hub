@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Categories · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Vulnerability categories</h1>
+<p class="small text-body-secondary">Once a report uses a category, its name, group and CWE are locked; it can be retired, which hides it from new reports but keeps it on old ones.</p>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="table-responsive"><table class="table table-sm align-middle">
+      <thead><tr><th scope="col">Category</th><th scope="col">Group</th><th scope="col">CWE</th><th scope="col" class="text-end">Reports</th><th scope="col">State</th></tr></thead>
+      <tbody>{% for category in categories %}
+        <tr><td><a href="{% url 'platform_admin:category' category.pk %}">{{ category.name }}</a></td><td>{{ category.group }}</td><td class="small">{{ category.cwe_ids }}</td><td class="text-end">{{ category.report_count }}</td>
+          <td>{% if category.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Retired</span>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </div>
+  <aside class="col-lg-4">
+    <section class="card"><div class="card-body">
+      <h2 class="h5 card-title">Add a category</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+        <button type="submit" class="btn btn-primary">Add category</button>
+      </form>
+    </div></section>
+  </aside>
+</div>
+{% endblock %}

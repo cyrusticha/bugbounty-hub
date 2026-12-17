@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dispute {{ report.reference }} · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center pt-md-3"><div class="col-lg-8 form-panel">
+  <p class="small text-body-secondary mb-1"><a href="{% url 'reports:detail' report.reference %}">{{ report.reference }}</a></p>
+  <h1 class="h3">Dispute this outcome</h1>
+  <p>Current status: <strong>{{ report.get_status_display }}</strong>. A report can have one open dispute at a time.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "includes/form_field.html" with field=form.reason %}
+    <button type="submit" class="btn btn-primary">Open dispute</button>
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'reports:detail' report.reference %}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

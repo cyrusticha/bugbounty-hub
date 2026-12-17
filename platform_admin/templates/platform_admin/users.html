@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Users · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Users</h1>
+{% include "platform_admin/_search.html" %}
+<p class="small text-body-secondary" role="status">{{ page.paginator.count }} account{{ page.paginator.count|pluralize }}.</p>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">State</th><th scope="col">Joined</th></tr></thead>
+  <tbody>{% for account in page %}
+    <tr>
+      <td><a href="{% url 'platform_admin:user' account.pk %}">{{ account.display_name }}</a></td>
+      <td>{{ account.email }}</td>
+      <td>{% if account.is_staff or account.is_superuser %}Administrator{% else %}User{% endif %}</td>
+      <td>{% if account.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-danger">Suspended</span>{% endif %}</td>
+      <td class="small">{{ account.date_joined|date:"j M Y" }}</td>
+    </tr>
+  {% empty %}<tr><td colspan="5">No accounts match.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "reports/_pagination.html" %}
+{% endblock %}

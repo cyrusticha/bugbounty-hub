@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}{% if report %}Edit draft{% else %}New report{% endif %} · {{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3"><div class="col-lg-9 form-panel">
+  <p class="small text-body-secondary mb-1"><a href="{% url 'programs:detail' program.slug %}">{{ program.title }}</a> · {{ program.organization.name }}</p>
+  <h1 class="h3">{% if report %}Edit draft{% else %}Report a vulnerability{% endif %}</h1>
+  <div class="alert alert-warning small" role="note">Test only the program's in-scope assets, within its rules. {{ evidence_warning|default:"Never paste real passwords, tokens, personal data or harmful payloads." }}</div>
+  <p class="small text-body-secondary">Save a draft at any time: only you can see drafts, and every field may stay empty until you submit. A submitted report cannot be edited; you add information through messages.</p>
+  {% journey_report_tips %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% for field in form %}{% if field.name != "declaration" %}{% include "programs/manage/_field.html" %}{% endif %}{% endfor %}
+    <fieldset class="border rounded p-3 mb-3">
+      <legend class="h6 w-auto px-1">Before you submit</legend>
+      {% include "programs/manage/_field.html" with field=form.declaration %}
+    </fieldset>
+    <button type="submit" name="action" value="draft" class="btn btn-outline-primary">Save draft</button>
+    <button type="submit" name="action" value="submit" class="btn btn-primary ms-2">Submit report</button>
+    {% if report %}<a class="btn btn-link text-danger ms-2" href="{% url 'reports:delete_draft' report.pk %}">Delete draft</a>{% endif %}
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{
+  "milestones": [
+    {
+      "key": "stamp-alpha",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "Alpha",
+      "description": "Stamp.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-beta",
+      "kind": "stamp",
+      "chapter": "scope",
+      "title": "Beta",
+      "description": "Stamp.",
+      "art": "stamp-scope",
+      "requires": [
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "stamp-gamma",
+      "kind": "stamp",
+      "chapter": "report-craft",
+      "title": "Gamma",
+      "description": "Stamp.",
+      "art": "stamp-report-craft",
+      "requires": [
+        {
+          "case": "report-craft/gamma",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-scope",
+      "kind": "seal",
+      "chapter": "scope",
+      "title": "Scope seal",
+      "description": "Seal.",
+      "art": "seal-scope",
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        },
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    },
+    {
+      "key": "seal-all",
+      "kind": "final",
+      "chapter": null,
+      "title": "Final seal",
+      "description": "All.",
+      "art": "seal-field-guide",
+      "requires": [
+        {
+          "case": "scope/alpha",
+          "min_version": 1
+        },
+        {
+          "case": "scope/beta",
+          "min_version": 1
+        },
+        {
+          "case": "report-craft/gamma",
+          "min_version": 1
+        }
+      ],
+      "status": "published",
+      "retired_on": null
+    }
+  ]
+}

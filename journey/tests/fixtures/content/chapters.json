@@ -1,0 +1,20 @@
+{
+  "chapters": [
+    {
+      "key": "scope",
+      "order": 1,
+      "title": "Scope",
+      "story_title": "Story one",
+      "summary": "Chapter one.",
+      "art": "stamp-scope"
+    },
+    {
+      "key": "report-craft",
+      "order": 2,
+      "title": "Craft",
+      "story_title": "Story two",
+      "summary": "Chapter two.",
+      "art": "stamp-report-craft"
+    }
+  ]
+}

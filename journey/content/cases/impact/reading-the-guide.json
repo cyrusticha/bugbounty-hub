@@ -1,0 +1,99 @@
+{
+  "key": "impact/reading-the-guide",
+  "chapter": "impact",
+  "order": 1,
+  "version": 1,
+  "status": "published",
+  "title": "Reading the severity guide",
+  "summary": "Where a suggested severity starts, and what to do when the guide doesn't fit exactly.",
+  "organisation": "Harbour Ferries (fictional)",
+  "brief": {
+    "program": "Harbour Ferries booking program",
+    "in_scope": [
+      "book.harbourferries.example: ticket booking and booking confirmations"
+    ],
+    "out_of_scope": [
+      "Payment processing by the outside payment provider"
+    ],
+    "rules": [
+      "Use only bookings made with accounts you registered yourself.",
+      "Severity guide: Low means only your own account is affected, or non-sensitive information is shown. Medium means other users' actions or non-personal data are affected. High means other users' personal or payment data is exposed or changed. Critical means any account or the whole service can be taken over with no action by the victim."
+    ]
+  },
+  "situation": "You made two test bookings with two accounts of your own. From the first account, changing the booking number in the confirmation page address shows the second booking: the passenger name and seat number. You stopped there and saw no one else's booking.",
+  "questions": [
+    {
+      "id": "start",
+      "prompt": "Where should your suggested severity start?",
+      "options": [
+        {
+          "id": "guide",
+          "text": "With the program's own severity guide, matched against what you actually showed.",
+          "correct": true,
+          "explanation": "Each program defines severity for its own systems and risks. Its guide is the agreed starting point."
+        },
+        {
+          "id": "calculator",
+          "text": "With a general scoring calculator, whatever the program's guide says.",
+          "correct": false,
+          "explanation": "Scoring tools can help you think, but where the program has its own guide, that guide is what triage uses."
+        },
+        {
+          "id": "reward",
+          "text": "With the level that pays a fair reward for the effort you put in.",
+          "correct": false,
+          "explanation": "Effort and reward don't change impact. Severity describes the issue, not the work behind it."
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "prompt": "Your test showed one account reading another account's booking: name and seat number. What does the guide suggest?",
+      "options": [
+        {
+          "id": "high",
+          "text": "High, as a suggested starting point: if the cross-account access you showed applies to other passengers' bookings, the guide puts exposure of other users' personal data at High.",
+          "correct": true,
+          "explanation": "High is a reasonable starting suggestion under the guide. Say plainly in the report that you tested only your own two accounts and did not access any real passenger's data, so the exposure to other passengers is inferred, not observed. The organisation determines the final severity."
+        },
+        {
+          "id": "critical",
+          "text": "Critical: anything involving other customers' data should be the top level.",
+          "correct": false,
+          "explanation": "The guide reserves Critical for taking over accounts or the service. Reading booking details isn't that."
+        },
+        {
+          "id": "medium",
+          "text": "Medium: it's only names and seats, not payment details.",
+          "correct": false,
+          "explanation": "The guide treats personal data as High, not only payment data. Under-rating hides real risk too."
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "prompt": "Suppose the guide had no line that fits your finding. What then?",
+      "options": [
+        {
+          "id": "closest",
+          "text": "Choose the closest level, say which part of the guide you compared it with, and note what is uncertain.",
+          "correct": true,
+          "explanation": "An honest, explained suggestion helps triage, and stating your uncertainty invites the team to correct it."
+        },
+        {
+          "id": "highest",
+          "text": "Choose the highest level that could possibly apply, to be safe.",
+          "correct": false,
+          "explanation": "Rating up \"to be safe\" is severity inflation. Triage then has to undo it, and trust suffers."
+        },
+        {
+          "id": "wait",
+          "text": "Don't report it until the program rewrites its guide.",
+          "correct": false,
+          "explanation": "A gap in the guide is not a reason to sit on a real issue. Report it and explain your reasoning."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Start from the program's guide and match it against what you actually showed. When nothing fits exactly, explain your choice and say what you are unsure of."
+}

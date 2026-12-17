@@ -1,0 +1,98 @@
+{
+  "key": "impact/when-the-program-disagrees",
+  "chapter": "impact",
+  "order": 4,
+  "version": 1,
+  "status": "published",
+  "title": "When the program rates it differently",
+  "summary": "Reading a different final severity as information, not a verdict.",
+  "organisation": "Copperleaf Games (fictional)",
+  "brief": {
+    "program": "Copperleaf player accounts program",
+    "in_scope": [
+      "api.copperleaf.example: player profiles and friend lists"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only player accounts you registered yourself.",
+      "Severity guide: Low means only your own account is affected, or non-sensitive information is shown. Medium means other users' actions or non-personal data are affected. High means other users' personal or payment data is exposed or changed. Critical means any account or the whole service can be taken over with no action by the victim.",
+      "The program sets the final severity."
+    ]
+  },
+  "situation": "You reported that one API request returns other players' friend lists, and you suggested High. The team accepted the report as Medium. Their reason: the lists show display names and avatars, which their guide treats as public profile data.",
+  "questions": [
+    {
+      "id": "first",
+      "prompt": "What is the best first response?",
+      "options": [
+        {
+          "id": "read",
+          "text": "Read their reason against the guide. If it fits, accept it: the program sets the final severity.",
+          "correct": true,
+          "explanation": "The organisation's guide classifies these as public profile data. Its severity decision follows that classification."
+        },
+        {
+          "id": "demand",
+          "text": "Reply that it must be High, and that you'll write about it publicly if they don't change it.",
+          "correct": false,
+          "explanation": "Pressure and threats break disclosure norms and the program's rules. Disagree with evidence, never with threats."
+        },
+        {
+          "id": "silent",
+          "text": "Say nothing, and suggest a higher level next time to make up for it.",
+          "correct": false,
+          "explanation": "That is deliberate inflation. It makes your next report harder to trust."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "prompt": "You notice the same response also included email addresses, which the team's reason didn't mention. What now?",
+      "options": [
+        {
+          "id": "reply",
+          "text": "Reply politely with that specific evidence from your own test accounts, point to the guide line it matches, and ask them to reconsider.",
+          "correct": true,
+          "explanation": "New, specific evidence that matches the guide is a good reason to ask again. The decision is still theirs."
+        },
+        {
+          "id": "repeat",
+          "text": "Repeat more firmly that it is High.",
+          "correct": false,
+          "explanation": "Repeating a rating adds nothing. Evidence is what can change a decision."
+        },
+        {
+          "id": "lower",
+          "text": "Always suggest lower in future so you never disagree.",
+          "correct": false,
+          "explanation": "Under-rating hides real risk. The goal is accuracy, not agreement."
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "prompt": "What does a different final severity tell you?",
+      "options": [
+        {
+          "id": "calibrate",
+          "text": "It is information: compare your reasoning with theirs and adjust where they were right.",
+          "correct": true,
+          "explanation": "Calibration means learning how each program weighs impact. Nobody keeps a score of it on this platform."
+        },
+        {
+          "id": "penalty",
+          "text": "It is a mark against your record.",
+          "correct": false,
+          "explanation": "There is no score here. A different rating is part of normal triage."
+        },
+        {
+          "id": "unfair",
+          "text": "It means the program is trying to pay less.",
+          "correct": false,
+          "explanation": "Assuming bad faith damages the relationship. Read the reason first; most differences come from the guide."
+        }
+      ]
+    }
+  ],
+  "takeaway": "The program decides the final severity. Read its reason, accept fair calls, and bring evidence, never pressure, when you think something was missed."
+}

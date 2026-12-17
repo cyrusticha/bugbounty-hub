@@ -1,0 +1,6 @@
+<form method="get" class="card card-body mb-3" role="search" aria-label="Search and filter">
+  <div class="row g-2 align-items-end">
+    {% for field in form %}<div class="col-md">{% include "includes/form_field.html" %}</div>{% endfor %}
+    <div class="col-md-auto mb-3"><button type="submit" class="btn btn-primary">Search</button></div>
+  </div>
+</form>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Sign-in temporarily locked · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3">
+  <div class="col-md-8 col-lg-6 form-panel">
+    <h1 class="h3 mb-3">Sign-in temporarily locked</h1>
+    <div class="alert alert-warning" role="alert">
+      There have been too many failed sign-in attempts. Please wait 15 minutes before trying again.
+      Each further attempt while locked restarts the 15 minutes.
+    </div>
+    <p>If you need access sooner, contact a platform administrator.</p>
+    <a class="btn btn-outline-secondary" href="{% url 'core:home' %}">Back to home</a>
+  </div>
+</div>
+{% endblock %}

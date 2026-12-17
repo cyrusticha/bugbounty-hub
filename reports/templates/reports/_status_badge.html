@@ -1,0 +1,1 @@
+{% with s=report.status %}<span class="badge {% if s == 'draft' %}text-bg-secondary{% elif s == 'submitted' or s == 'triaging' %}text-bg-primary{% elif s == 'needs_info' %}text-bg-warning{% elif s == 'accepted' or s == 'resolved' %}text-bg-success{% elif s == 'closed' %}text-bg-dark{% else %}text-bg-light border{% endif %}">{{ report.get_status_display }}</span>{% endwith %}

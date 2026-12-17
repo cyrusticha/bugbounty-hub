@@ -1,0 +1,19 @@
+{% load money %}{# One program in a grid. Expects `program` annotated with top_reward_minor and in_scope_count; `level` is the heading level (default 2). #}
+<article class="card program-card h-100">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <span class="org-avatar" aria-hidden="true">{{ program.organization.name|slice:":1"|upper }}</span>
+      <div class="small lh-sm">
+        <span class="fw-semibold d-block">{{ program.organization.name }}</span>
+        <span class="text-body-secondary">{{ program.get_program_type_display }}</span>
+      </div>
+    </div>
+    <h{{ level|default:2 }} class="h5 card-title"><a class="stretched-link" href="{% url 'programs:detail' program.slug %}">{{ program.title }}</a></h{{ level|default:2 }}>
+    {% if program.status == "paused" %}<p class="mb-2"><span class="badge text-bg-warning">Paused: not accepting new reports</span></p>{% endif %}
+    <p class="text-body-secondary small flex-grow-1 mb-0">{{ program.summary }}</p>
+  </div>
+  <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+    {% if program.top_reward_minor is not None %}<span class="reward-pill">Rewards up to <strong>{{ program.top_reward_minor|money:program.reward_currency }}</strong></span>{% else %}<span class="reward-pill reward-none">No monetary reward ranges listed</span>{% endif %}
+    <span class="text-body-secondary">{{ program.in_scope_count }} in-scope asset{{ program.in_scope_count|pluralize }}</span>
+  </div>
+</article>

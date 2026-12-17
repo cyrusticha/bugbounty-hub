@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Thank-you note · {{ report.reference }} · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6 form-panel">
+  <p class="small text-body-secondary mb-1"><a href="{% url 'reports:triage_detail' report.reference %}">{{ report.reference }}</a></p>
+  <h1 class="h3">Thank-you note</h1>
+  {% if can_thank %}
+  <p>An optional, personal note to {{ report.researcher.display_name }} about {{ report.reference }}. A sentence about what was helpful is plenty.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "includes/form_field.html" with field=form.body %}
+    <button type="submit" class="btn btn-primary">Send note</button>
+    <a class="btn btn-link" href="{% url 'reports:triage_detail' report.reference %}">Cancel</a>
+  </form>
+  {% else %}
+  <p>A thank-you note can be sent once, on an Accepted or Resolved report. {% if report.thank_you %}A note was already sent for this report.{% endif %}</p>
+  <a class="btn btn-outline-secondary" href="{% url 'reports:triage_detail' report.reference %}">Back to the report</a>
+  {% endif %}
+</div></div>
+{% endblock %}

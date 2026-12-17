@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row"><div class="col-lg-8">
+  {% if not program.is_draft %}
+  <h2 class="h5">This program cannot be deleted</h2>
+  <p>Programs that have been published are never deleted, so researchers' report history is kept. Close the program instead from the Status tab.</p>
+  {% else %}
+  <h2 class="h5">Delete this draft program?</h2>
+  <p>“{{ program.title }}”, its {{ program.assets.count }} asset{{ program.assets.count|pluralize }} and its reward ranges will be permanently deleted. This cannot be undone.</p>
+  {% endif %}
+  {% if program.is_draft %}
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete draft program</button>
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'programs:edit_details' program.slug %}">Cancel</a>
+  </form>
+  {% endif %}
+</div></div>
+{% endblock %}

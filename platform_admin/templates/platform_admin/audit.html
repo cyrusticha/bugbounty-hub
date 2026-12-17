@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Audit log · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Audit log</h1>
+<p class="small text-body-secondary">Append-only record of security events and important actions. Summaries never contain passwords, session data or report evidence.</p>
+{% include "platform_admin/_search.html" %}
+<p class="small text-body-secondary" role="status">{{ page.paginator.count }} entr{{ page.paginator.count|pluralize:"y,ies" }}.</p>
+<div class="table-responsive"><table class="table table-sm align-middle">
+  <thead><tr><th scope="col">Time</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">Summary</th><th scope="col">IP</th></tr></thead>
+  <tbody>{% for entry in page %}
+    <tr><td class="small text-nowrap">{{ entry.created_at|date:"j M Y, H:i:s" }}</td><td class="small">{{ entry.actor.email|default:"—" }}</td><td><code>{{ entry.action }}</code></td><td class="small">{{ entry.target_type }}{% if entry.target_id %} #{{ entry.target_id }}{% endif %}</td><td class="small">{{ entry.summary }}</td><td class="small">{{ entry.ip_address|default:"" }}</td></tr>
+  {% empty %}<tr><td colspan="6">No entries match.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "reports/_pagination.html" %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}BugBounty Hub · Responsible vulnerability reporting{% endblock %}
+
+{% block content %}
+<section class="hero mb-4" aria-labelledby="hero-heading">
+  <span class="hero-eyebrow">Authorized security testing</span>
+  <h1 class="display-6 mb-3" id="hero-heading">Find and report security vulnerabilities, responsibly</h1>
+  <p class="lead mb-4">Organizations publish authorized security-testing programs. Researchers report what they find, follow each report through triage, and see the outcome and any reward decision.</p>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <a class="btn btn-light btn-lg" href="{% url 'programs:directory' %}">Browse programs</a>
+    {% if not user.is_authenticated %}
+    <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:register' %}">Create an account</a>
+    <a class="btn btn-link" href="{% url 'accounts:login' %}">Sign in</a>
+    {% elif user.is_staff or user.is_superuser %}
+    <a class="btn btn-outline-light btn-lg" href="{% url 'dashboards:platform' %}">Admin dashboard</a>
+    {% else %}
+    <a class="btn btn-outline-light btn-lg" href="{% url 'dashboards:researcher' %}">Your dashboard</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="row g-3 mb-5">
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="text-body-secondary mb-1">Open programs</p><p class="h3 mb-0">{{ program_count }}</p></div></div></div>
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="text-body-secondary mb-1">Organizations taking reports</p><p class="h3 mb-0">{{ organization_count }}</p></div></div></div>
+  <div class="col-sm-4"><div class="card stat-tile h-100"><div class="card-body"><p class="text-body-secondary mb-1">Reports submitted</p><p class="h3 mb-0">{{ report_count }}</p></div></div></div>
+</div>
+
+{% if latest %}
+<section class="mb-5" aria-labelledby="latest-heading">
+  <div class="section-title">
+    <h2 class="h4 mb-0" id="latest-heading">Newest programs</h2>
+    <a class="small" href="{% url 'programs:directory' %}">See all programs</a>
+  </div>
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    {% for program in latest %}<div class="col">{% include "programs/_program_card.html" with level=3 %}</div>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="row g-4">
+  <section class="col-md-6" aria-labelledby="researchers-heading">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 card-title" id="researchers-heading">For researchers</h2>
+      <ol class="step-list small">
+        <li>Pick a program and read its scope and rules. Only listed in-scope assets are authorized.</li>
+        <li>Write your report; save drafts until it is ready, then submit.</li>
+        <li>Follow its status, answer questions and see the final severity and reward decision.</li>
+        <li>Disagree with an outcome? Open a dispute for an administrator to review.</li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="col-md-6" aria-labelledby="organizations-heading">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5 card-title" id="organizations-heading">For organizations</h2>
+      <ol class="step-list small">
+        <li>Create your organization from your account.</li>
+        <li>Describe your program: scope, exclusions, testing rules, disclosure policy and rewards.</li>
+        <li>Publish it, then triage incoming reports: set status and severity, message researchers, keep internal notes.</li>
+        <li>Record reward decisions and track response times on your dashboard. No money moves through the platform.</li>
+      </ol>
+    </div></div>
+  </section>
+</div>
+{% endblock %}

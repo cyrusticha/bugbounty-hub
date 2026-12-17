@@ -1,0 +1,97 @@
+{
+  "key": "disclosure/outside-the-program",
+  "chapter": "disclosure",
+  "order": 4,
+  "version": 1,
+  "status": "published",
+  "title": "Working with someone outside the program",
+  "summary": "A friend wants to help, and a stranger wants to buy.",
+  "organisation": "Bluebell Pharmacy (fictional)",
+  "brief": {
+    "program": "Bluebell online pharmacy program",
+    "in_scope": [
+      "shop.bluebell.example: online pharmacy orders"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Only registered researchers who have accepted these rules may test.",
+      "Findings are reported only to Bluebell, through this program."
+    ]
+  },
+  "situation": "A friend who isn't registered on the platform offers to help you test. Separately, a stranger messages you offering money for any unfixed issue you've found in the pharmacy. Your friend did help you notice one issue while you were talking it through.",
+  "questions": [
+    {
+      "id": "friend",
+      "prompt": "How can your friend help with testing?",
+      "options": [
+        {
+          "id": "my-account",
+          "text": "They can test using your account.",
+          "correct": false,
+          "explanation": "Sharing your account breaks the rules and makes you responsible for whatever they do."
+        },
+        {
+          "id": "register",
+          "text": "They register and accept the program's rules themselves. Nobody shares an account.",
+          "correct": true,
+          "explanation": "Then you're both authorised and accountable. Many platforms also support working together on a report."
+        },
+        {
+          "id": "quietly",
+          "text": "They can test on their own, without telling the program.",
+          "correct": false,
+          "explanation": "Unregistered testing is unauthorised, however good their intentions."
+        }
+      ]
+    },
+    {
+      "id": "buyer",
+      "prompt": "What do you tell the stranger?",
+      "options": [
+        {
+          "id": "sell",
+          "text": "Sell it: they're offering more than the program pays.",
+          "correct": false,
+          "explanation": "Selling an unfixed issue could put patients' data in the wrong hands, and it breaks the program's terms."
+        },
+        {
+          "id": "decline",
+          "text": "Decline. Findings from this program go only to the program, under its rules.",
+          "correct": true,
+          "explanation": "A finding is something you were trusted with. Keeping it within the program protects real people."
+        },
+        {
+          "id": "sell-later",
+          "text": "Sell it after the report is closed.",
+          "correct": false,
+          "explanation": "The terms still apply after the report closes, and details of how a system works can still harm it."
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "prompt": "Your friend helped you spot the issue. What about credit?",
+      "options": [
+        {
+          "id": "claim-alone",
+          "text": "Claim all of it: they aren't registered.",
+          "correct": false,
+          "explanation": "Being honest about who contributed matters even when the rules complicate it."
+        },
+        {
+          "id": "ask-program",
+          "text": "Be honest, and ask the program how it handles credit for contributors.",
+          "correct": true,
+          "explanation": "Programs differ. Asking keeps you honest, and your friend can register to be credited in future."
+        },
+        {
+          "id": "hide",
+          "text": "Leave them out, because mentioning them might cause trouble.",
+          "correct": false,
+          "explanation": "Leaving them out isn't more honest than asking. Ask openly instead."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Everyone who tests is registered and accountable, findings go only to the program, and credit is handled honestly."
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit asset · {{ program.title }} · BugBounty Hub{% endblock %}
+
+{% block content %}
+{% include "programs/manage/_tabs.html" %}
+<div class="row"><div class="col-lg-8">
+  <h2 class="h5">Edit asset <code>{{ asset.identifier }}</code></h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% for field in form %}{% include "programs/manage/_field.html" %}{% endfor %}
+    {% if editable %}<button type="submit" class="btn btn-primary">Save asset</button>{% endif %}
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'programs:edit_scope' program.slug %}">Back to scope</a>
+  </form>
+</div></div>
+{% endblock %}

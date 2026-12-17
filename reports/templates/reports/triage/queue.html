@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Triage queue · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Triage queue</h1>
+<p class="text-body-secondary">Reports submitted to {{ organization.name }}'s programs.</p>
+<form method="get" class="card card-body mb-3" aria-label="Filter reports">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">{% include "includes/form_field.html" with field=form.program %}</div>
+    <div class="col-md-3">{% include "includes/form_field.html" with field=form.status %}</div>
+    <div class="col-md-3">{% include "includes/form_field.html" with field=form.severity %}</div>
+    <div class="col-md-2 mb-3"><button type="submit" class="btn btn-primary w-100">Filter</button></div>
+  </div>
+</form>
+<p class="small text-body-secondary" role="status">{{ page.paginator.count }} report{{ page.paginator.count|pluralize }}.</p>
+{% if page.object_list %}
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th scope="col">Report</th><th scope="col">Program</th><th scope="col">Researcher</th><th scope="col">Status</th><th scope="col">Severity</th><th scope="col">Submitted</th></tr></thead>
+    <tbody>
+      {% for report in page %}
+      <tr>
+        <td><a href="{% url 'reports:triage_detail' report.reference %}">{{ report.reference }}</a><br><span class="small">{{ report.title }}</span></td>
+        <td>{{ report.program.title }}</td>
+        <td>{{ report.researcher.display_name }}</td>
+        <td>{% include "reports/_status_badge.html" %}</td>
+        <td>{% if report.final_severity %}{{ report.get_final_severity_display }}{% else %}<span class="text-body-secondary">suggested {{ report.get_suggested_severity_display }}</span>{% endif %}</td>
+        <td class="small">{{ report.submitted_at|date:"j M Y" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "reports/_pagination.html" %}
+{% else %}
+<div class="card card-body"><p class="mb-0">No reports match.</p></div>
+{% endif %}
+{% endblock %}

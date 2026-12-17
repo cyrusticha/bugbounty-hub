@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Coaching templates · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h3 mb-0">Coaching templates</h1>
+  {% if templates|length < limit %}<a class="btn btn-primary btn-sm" href="{% url 'feedback:template_create' %}">New template</a>{% endif %}
+</div>
+<p class="text-body-secondary">Starting points for the reason you give when you decide on a report. In triage, choose one to fill the reason box, then edit it for that report. Your decision and your saved reason stay authoritative. Templates belong to {{ organization.name }} only.</p>
+<section class="content-section" aria-labelledby="own-heading">
+  <h2 class="h5" id="own-heading">Your templates</h2>
+  {% if templates %}
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+    <thead><tr><th scope="col">Outcome</th><th scope="col">Title</th><th scope="col">Text</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>{% for template in templates %}
+      <tr><td class="small text-nowrap">{{ template.get_status_display }}</td><td>{{ template.title }}</td><td class="small text-body-secondary">{{ template.body|truncatechars:110 }}</td>
+      <td class="text-nowrap text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'feedback:template_edit' template.pk %}">Edit<span class="visually-hidden"> {{ template.title }}</span></a> <a class="btn btn-sm btn-outline-danger" href="{% url 'feedback:template_delete' template.pk %}">Delete<span class="visually-hidden"> {{ template.title }}</span></a></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="mb-0">No templates yet. Start from one of the platform starters below, or write your own.</p>{% endif %}
+</section>
+<section class="content-section" aria-labelledby="starter-heading">
+  <h2 class="h5" id="starter-heading">Platform starters</h2>
+  <p class="small text-body-secondary">Copy one to edit it for your program. The starters themselves are also offered in triage.</p>
+  <ul class="list-unstyled mb-0">{% for key, status, title, body in starters %}
+    <li class="mb-3"><strong>{{ title }}</strong> <span class="small text-body-secondary">· {{ status.label }}</span><br><span class="small">{{ body }}</span><br><a class="small" href="{% url 'feedback:template_create' %}?starter={{ key }}">Copy and edit<span class="visually-hidden"> {{ title }}</span></a></li>
+  {% endfor %}</ul>
+</section>
+{% endblock %}

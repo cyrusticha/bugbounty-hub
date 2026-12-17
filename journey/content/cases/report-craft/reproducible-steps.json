@@ -1,0 +1,96 @@
+{
+  "key": "report-craft/reproducible-steps",
+  "chapter": "report-craft",
+  "order": 2,
+  "version": 1,
+  "status": "published",
+  "title": "Steps someone else can follow",
+  "summary": "Turn “it breaks” into steps a stranger can repeat.",
+  "organisation": "Northgate Library Services (fictional)",
+  "brief": {
+    "program": "Northgate member accounts program",
+    "in_scope": [
+      "members.northgate.example: member accounts and settings"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "Use only accounts you register yourself."
+    ]
+  },
+  "situation": "Your draft says: “Log in, go to the settings thing, change the email, it breaks.” What you actually found: the account email can be changed without entering the current password, and the confirmation message goes only to the new address. That means someone at an unlocked computer could take over the account.",
+  "questions": [
+    {
+      "id": "first-step",
+      "prompt": "What is the best first step?",
+      "options": [
+        {
+          "id": "log-in",
+          "text": "“Log in.”",
+          "correct": false,
+          "explanation": "Log in where, and as whom? The reader has to guess the starting point."
+        },
+        {
+          "id": "clean-start",
+          "text": "“Register a new account at members.northgate.example/register and sign in. This is account A.”",
+          "correct": true,
+          "explanation": "It starts from a clean, repeatable state with the exact address. Anyone on the team can follow it."
+        },
+        {
+          "id": "my-account",
+          "text": "“Use my account.”",
+          "correct": false,
+          "explanation": "Triage doesn't have your account. And your password must never go in a report."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "prompt": "Which set of steps is most useful?",
+      "options": [
+        {
+          "id": "short",
+          "text": "“Change the email in settings and you'll see.”",
+          "correct": false,
+          "explanation": "This leaves out the page, the field and what to look for. The reader has to rediscover the problem themselves."
+        },
+        {
+          "id": "numbered",
+          "text": "Numbered steps naming the page, the field and the value you entered, followed by what happened and what should have happened.",
+          "correct": true,
+          "explanation": "Numbered, specific steps let a stranger repeat the problem on the first try. Problems that are easy to repeat get fixed faster."
+        },
+        {
+          "id": "video-only",
+          "text": "A screen recording with no written steps.",
+          "correct": false,
+          "explanation": "A recording can help, but only alongside written steps. Not everyone can watch it, and you can't copy text from it."
+        }
+      ]
+    },
+    {
+      "id": "expected",
+      "prompt": "What should the “expected versus actual” section say?",
+      "options": [
+        {
+          "id": "generic",
+          "text": "“Expected: it works. Actual: it doesn't.”",
+          "correct": false,
+          "explanation": "This doesn't say what “works” means, so the team can't tell what is wrong."
+        },
+        {
+          "id": "specific",
+          "text": "“Expected: the site asks for the current password before changing the email. Actual: the email changes with no password prompt, and the confirmation goes only to the new address.”",
+          "correct": true,
+          "explanation": "It names the missing safeguard and what happened instead. That's the heart of the report."
+        },
+        {
+          "id": "empty",
+          "text": "Leave it empty: the steps speak for themselves.",
+          "correct": false,
+          "explanation": "Steps show what you did; this section shows why the result is a problem. Reviewers rely on it."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Start from a clean state, number your steps, be specific, and spell out what should have happened."
+}

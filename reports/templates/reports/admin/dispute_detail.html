@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dispute on {{ report.reference }} · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small text-body-secondary mb-1"><a href="{% url 'reports:admin_disputes' %}">Disputes</a></p>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">Dispute on {{ report.reference }}</h1>
+  {% include "reports/_status_badge.html" %}
+</div>
+<p class="small text-body-secondary">{{ report.program.organization.name }} · reported by {{ report.researcher.display_name }} · your view of this report is recorded in the audit log.</p>
+<div class="alert {% if dispute.is_open %}alert-warning{% else %}alert-secondary{% endif %}" role="status">
+  <strong>{{ dispute.raised_by.display_name }}'s reason:</strong> {{ dispute.reason|linebreaksbr }}
+  {% if not dispute.is_open %}<hr><strong>Outcome:</strong> {{ dispute.resolution|linebreaksbr }}{% if dispute.reopened %} The report was reopened to Triaging.{% endif %}{% endif %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% include "reports/_content.html" %}
+    <section class="content-section" aria-labelledby="messages-heading">
+      <h2 class="h5" id="messages-heading">Messages and internal notes</h2>
+      {% include "reports/_messages.html" %}
+      {% if message_form %}
+      <form method="post" class="mt-3" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="form" value="message">
+        {% include "includes/form_errors.html" with form=message_form %}
+        {% include "includes/form_field.html" with field=message_form.body %}
+        <button type="submit" class="btn btn-outline-primary">Send to both sides</button>
+      </form>
+      {% endif %}
+    </section>
+  </div>
+  <aside class="col-lg-5">
+    {% if resolve_form %}
+    <section class="card mb-3" aria-labelledby="resolve-heading"><div class="card-body">
+      <h2 class="h5 card-title" id="resolve-heading">Resolve dispute</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="form" value="resolve">
+        {% include "includes/form_errors.html" with form=resolve_form %}
+        {% include "includes/form_field.html" with field=resolve_form.resolution %}
+        {% include "programs/manage/_field.html" with field=resolve_form.reopen %}
+        <button type="submit" class="btn btn-primary">Resolve</button>
+      </form>
+    </div></section>
+    {% endif %}
+    {% include "reports/_reward_and_disputes.html" with disputes=None %}
+    <section class="content-section" aria-labelledby="history-heading">
+      <h2 class="h5" id="history-heading">History</h2>
+      {% include "reports/_history.html" %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

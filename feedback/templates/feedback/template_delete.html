@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete template · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6 form-panel">
+  <h1 class="h3">Delete “{{ template.title }}”</h1>
+  <p>The template is removed for everyone in your organization. Reasons already saved on reports keep their text.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% include "programs/manage/_field.html" with field=form.confirm %}
+    <button type="submit" class="btn btn-danger">Delete template</button>
+    <a class="btn btn-link" href="{% url 'feedback:templates' %}">Cancel</a>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ report.reference }} · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small mb-1"><a href="{% url 'platform_admin:reports' %}">Reports</a></p>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+  <h1 class="h3 mb-0">{{ report.reference }}</h1>
+  {% include "reports/_status_badge.html" %}
+</div>
+<p class="lead mb-1">{{ report.title }}</p>
+<p class="small text-body-secondary">{{ report.program.organization.name }} · reported by <a href="{% url 'platform_admin:user' report.researcher.pk %}">{{ report.researcher.display_name }}</a> · this view is recorded in the audit log.</p>
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% include "reports/_content.html" %}
+    <h2 class="h5">Messages and internal notes</h2>
+    {% include "reports/_messages.html" %}
+  </div>
+  <aside class="col-lg-5">
+    {% include "reports/_reward_and_disputes.html" %}
+    {% for dispute in disputes %}{% if dispute.is_open %}<p><a class="btn btn-sm btn-outline-warning" href="{% url 'reports:admin_dispute' dispute.pk %}">Open dispute: review and resolve</a></p>{% endif %}{% endfor %}
+    {% if severity_history %}<h2 class="h6">Severity changes</h2><ul class="list-unstyled small">{% for change in severity_history %}<li>{{ change.get_from_severity_display|default:"None" }} → {{ change.get_to_severity_display }} · {{ change.reason }}</li>{% endfor %}</ul>{% endif %}
+    <section class="content-section" aria-labelledby="history-heading">
+      <h2 class="h5" id="history-heading">History</h2>
+      {% include "reports/_history.html" %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

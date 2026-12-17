@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Profile · BugBounty Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center pt-md-3">
+  <div class="col-md-8 col-lg-6 form-panel">
+    <h1 class="h3 mb-3">Your profile</h1>
+    <dl class="mb-4">
+      <dt>Email address</dt>
+      <dd>{{ user.email }} <span class="text-body-secondary small">(cannot be changed yet; only you and administrators see it)</span></dd>
+      <dt>Member since</dt>
+      <dd>{{ user.date_joined|date:"j F Y" }}</dd>
+    </dl>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-primary">Save profile</button>
+      <a class="btn btn-outline-secondary ms-2" href="{% url 'accounts:password_change' %}">Change password</a>
+    </form>
+    {% if journey_nav.can_use %}
+    <p class="small text-body-secondary mt-4 mb-0">Practice Journey: {% if journey_nav.visible %}shown{% else %}hidden{% endif %}. <a href="{% url 'journey:settings' %}">{% if journey_nav.visible %}Journey settings{% else %}Show it again{% endif %}</a></p>
+    {% endif %}
+    {% if showcase_nav.researcher %}<p class="small text-body-secondary mt-2 mb-0">Public showcase: optional and private until you publish it. <a href="{% url 'showcase:manage' %}">Showcase settings</a></p>{% endif %}
+  </div>
+</div>
+{% endblock %}

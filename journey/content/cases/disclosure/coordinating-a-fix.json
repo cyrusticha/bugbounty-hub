@@ -1,0 +1,73 @@
+{
+  "key": "disclosure/coordinating-a-fix",
+  "chapter": "disclosure",
+  "order": 3,
+  "version": 1,
+  "status": "published",
+  "title": "Coordinating a fix timeline",
+  "summary": "Silence from the program, and then a request for more time.",
+  "organisation": "Granite Hill Utilities (fictional)",
+  "brief": {
+    "program": "Granite Hill billing program",
+    "in_scope": [
+      "billing.granitehill.example: customer billing"
+    ],
+    "out_of_scope": [],
+    "rules": [
+      "We aim to fix high-severity issues within 90 days and keep reporters updated.",
+      "Don't publish without our written agreement."
+    ]
+  },
+  "situation": "Your high-severity report was accepted 60 days ago. You haven't heard anything for 30 days.",
+  "questions": [
+    {
+      "id": "silence",
+      "prompt": "What do you do about the silence?",
+      "options": [
+        {
+          "id": "pressure",
+          "text": "Post about it publicly to create pressure.",
+          "correct": false,
+          "explanation": "Going public breaks the policy and could expose customers before there is a fix."
+        },
+        {
+          "id": "ask",
+          "text": "Send a polite message on the report asking for a status update and an expected date.",
+          "correct": true,
+          "explanation": "A short, friendly check-in usually gets things moving, and it records that you asked."
+        },
+        {
+          "id": "duplicate",
+          "text": "Submit the same report again so it shows up as new.",
+          "correct": false,
+          "explanation": "Duplicates clog the queue and look like an attempt to game the system."
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "prompt": "On day 95 the program writes: “The fix needs a larger change. We need 30 more days.” What do you do?",
+      "options": [
+        {
+          "id": "refuse",
+          "text": "Refuse and publish, because they missed 90 days.",
+          "correct": false,
+          "explanation": "The 90 days is a target, and they've explained why they need longer. Publishing now puts customers at risk."
+        },
+        {
+          "id": "agree",
+          "text": "Agree if the reason is reasonable, keep the agreement in writing, and use the platform's official routes if communication stops.",
+          "correct": true,
+          "explanation": "Agreeing to a reasonable extension protects customers. Written records and official routes protect you."
+        },
+        {
+          "id": "go-around",
+          "text": "Message the company's senior staff on social media.",
+          "correct": false,
+          "explanation": "Going around the program's channels in public causes confusion and can count as disclosure."
+        }
+      ]
+    }
+  ],
+  "takeaway": "Check in politely, keep agreements in writing, and give reasonable extensions. The goal is a fix that protects people."
+}

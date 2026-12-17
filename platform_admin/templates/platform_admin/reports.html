@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Reports · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<h1 class="h3">Reports</h1>
+<p class="small text-body-secondary">Read-only oversight. Opening a report is recorded in the audit log. Drafts are private to their authors and never listed.</p>
+{% include "platform_admin/_search.html" %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th scope="col">Report</th><th scope="col">Program</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead>
+  <tbody>{% for report in page %}
+    <tr><td><a href="{% url 'platform_admin:report' report.reference %}">{{ report.reference }}</a><br><span class="small">{{ report.title }}</span></td><td>{{ report.program.title }}<br><span class="small text-body-secondary">{{ report.program.organization.name }}</span></td>
+      <td>{% include "reports/_status_badge.html" %}</td><td class="small">{{ report.submitted_at|date:"j M Y" }}</td></tr>
+  {% empty %}<tr><td colspan="4">No reports match.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "reports/_pagination.html" %}
+{% endblock %}

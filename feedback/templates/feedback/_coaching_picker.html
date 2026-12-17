@@ -1,0 +1,12 @@
+{% if show %}
+<div class="mb-3 coaching-picker">
+  <label class="form-label" for="coaching-template">Start from a template <span class="small text-body-secondary">(optional)</span></label>
+  <select class="form-select form-select-sm" id="coaching-template" data-coaching-target="status_reason" data-coaching-status="status_new_status" aria-describedby="coaching-template-help">
+    <option value="">Choose a template…</option>
+    {% if own %}<optgroup label="Your templates">{% for t in own %}<option value="own-{{ t.pk }}" data-status="{{ t.status }}" data-body="{{ t.body }}">{{ t.get_status_display }}: {{ t.title }}</option>{% endfor %}</optgroup>{% endif %}
+    <optgroup label="Platform starters">{% for t in starters %}<option value="starter-{{ forloop.counter }}" data-status="{{ t.status.value }}" data-body="{{ t.body }}">{{ t.status.label }}: {{ t.title }}</option>{% endfor %}</optgroup>
+  </select>
+  <div class="form-text" id="coaching-template-help">Fills the reason box below; edit it for this report before saving. <a href="{% url 'feedback:templates' %}">Manage templates</a></div>
+  <p class="small text-success mb-0 mt-1" data-coaching-status-message role="status" aria-live="polite"></p>
+</div>
+{% endif %}

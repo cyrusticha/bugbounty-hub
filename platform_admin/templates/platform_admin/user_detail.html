@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ account.display_name }} · Administration · BugBounty Hub{% endblock %}
+{% block content %}
+<p class="small mb-1"><a href="{% url 'platform_admin:users' %}">Users</a></p>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ account.display_name }}</h1>
+  {% if account.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-danger">Suspended</span>{% endif %}
+  {% if is_admin_account %}<span class="badge text-bg-dark">Administrator</span>{% endif %}
+</div>
+{% if temporary_password %}
+<div class="alert alert-warning" role="alert">
+  <p class="mb-1"><strong>Temporary password (shown only once):</strong> <code class="user-select-all">{{ temporary_password }}</code></p>
+  <p class="mb-0 small">Give it to the user privately. They must choose a new password after signing in. It is not stored anywhere readable and will not be shown again.</p>
+</div>
+{% endif %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <dl class="row">
+      <dt class="col-sm-4">Email</dt><dd class="col-sm-8">{{ account.email }}</dd>
+      <dt class="col-sm-4">Joined</dt><dd class="col-sm-8">{{ account.date_joined|date:"j M Y" }}</dd>
+      <dt class="col-sm-4">Last sign-in</dt><dd class="col-sm-8">{{ account.last_login|date:"j M Y, H:i"|default:"Never" }}</dd>
+      <dt class="col-sm-4">Organization</dt><dd class="col-sm-8">{% for m in memberships %}<a href="{% url 'platform_admin:organization' m.organization.pk %}">{{ m.organization.name }}</a> ({{ m.get_role_display }}){% empty %}None{% endfor %}</dd>
+      <dt class="col-sm-4">Submitted reports</dt><dd class="col-sm-8">{{ report_count }}</dd>
+      {% if not account.is_active and account.suspended_reason %}<dt class="col-sm-4">Suspension reason</dt><dd class="col-sm-8">{{ account.suspended_reason|linebreaksbr }}</dd>{% endif %}
+      {% if account.must_change_password %}<dt class="col-sm-4">Password</dt><dd class="col-sm-8">Temporary; must be changed at next sign-in</dd>{% endif %}
+    </dl>
+    <h2 class="h6">Recent events about this account</h2>
+    <ul class="list-unstyled small">{% for entry in recent_events %}<li>{{ entry.created_at|date:"j M Y, H:i" }} · <code>{{ entry.action }}</code> · {{ entry.summary }}</li>{% empty %}<li class="text-body-secondary">None.</li>{% endfor %}</ul>
+  </div>
+  <aside class="col-lg-5">
+    {% if is_self %}
+    <p class="text-body-secondary">This is your own account.</p>
+    {% elif is_admin_account %}
+    <p class="text-body-secondary">Administrator accounts are managed from the command line, not from these screens.</p>
+    {% else %}
+    {% if account.is_active %}
+    <section class="card mb-3"><div class="card-body">
+      <h2 class="h5 card-title">Suspend account</h2>
+      <p class="small">The user can no longer sign in; any open session ends. Their reports and programs are kept.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="suspend">
+        {% include "includes/form_field.html" with field=reason_form.reason %}
+        <button type="submit" class="btn btn-danger">Suspend</button>
+      </form>
+    </div></section>
+    {% else %}
+    <form method="post" class="mb-3">{% csrf_token %}<button type="submit" name="action" value="restore" class="btn btn-success">Restore account</button></form>
+    {% endif %}
+    <section class="card"><div class="card-body">
+      <h2 class="h5 card-title">Temporary password</h2>
+      <p class="small">For a user who forgot their password. Their current password stops working and their sessions end.</p>
+      <form method="post">{% csrf_token %}<button type="submit" name="action" value="temporary_password" class="btn btn-outline-warning">Set a temporary password</button></form>
+    </div></section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

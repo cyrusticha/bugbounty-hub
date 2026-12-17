@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load journey %}
+{% block title %}{{ showcase.name }} · Practice showcase · BugBounty Hub{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+{% if preview %}
+<div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+  <span><strong>Preview.</strong> {% if profile.published %}This is what your public page shows.{% else %}Only you can see this. Nothing is public until you publish.{% endif %}</span>
+  <a class="btn btn-sm btn-outline-dark" href="{% url 'showcase:manage' %}">Back to showcase settings</a>
+</div>
+{% endif %}
+<article class="showcase" aria-labelledby="showcase-name">
+  <header class="showcase-header mb-4">
+    <p class="small text-uppercase fw-semibold text-body-secondary mb-1">BugBounty Hub · researcher showcase</p>
+    <h1 class="h2 mb-2" id="showcase-name">{{ showcase.name }}</h1>
+    <p class="small text-body-secondary mb-0">Chosen and published by the researcher. Practice milestones come from fictional training cases, not from real vulnerability reports.</p>
+  </header>
+
+  {% if showcase.is_empty %}
+  <div class="content-section text-center py-4"><p class="mb-0 text-body-secondary">Nothing is selected to show yet.</p></div>
+  {% endif %}
+
+  {% if showcase.recognitions %}
+  <section class="mb-4" aria-labelledby="showcase-recognition">
+    <h2 class="h5" id="showcase-recognition">Recognition</h2>
+    <ul class="showcase-list">
+      {% for item in showcase.recognitions %}
+      <li class="showcase-item">
+        <p class="showcase-item-title">{{ item.title }}</p>
+        <p class="showcase-item-text">{{ item.text }}</p>
+        <p class="showcase-item-meta">Awarded by BugBounty Hub · {{ item.when|date:"F Y" }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if showcase.milestones %}
+  <section class="mb-4" aria-labelledby="showcase-practice">
+    <h2 class="h5" id="showcase-practice">Practice milestones <span class="badge text-bg-light border">Fictional practice cases</span></h2>
+    <ul class="journey-gallery">
+      {% for item in showcase.milestones %}
+      <li class="journey-medal is-earned">
+        <img src="{{ item.art|milestone_art }}" alt="" width="72" height="72">
+        <p class="journey-medal-title">{{ item.title }}</p>
+        <p class="journey-medal-text">{{ item.text }}</p>
+        <p class="journey-medal-meta">Earned {{ item.when|date:"F Y" }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <p class="small text-body-secondary">BugBounty Hub does not rank researchers. This page shows no reports, findings, rewards or totals.</p>
+</article>
+{% endblock %}

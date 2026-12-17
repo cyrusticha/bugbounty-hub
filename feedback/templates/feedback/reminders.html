@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Practice reminders · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <nav aria-label="Breadcrumb" class="small mb-2"><a href="{% url 'feedback:notifications' %}">Notifications</a> <span aria-hidden="true">›</span> <span aria-current="page">Practice reminders</span></nav>
+  <div class="form-panel mb-4">
+    <h1 class="h3">Practice reminders</h1>
+    {% if available %}
+    <p>An optional, gentle note in your notifications when you haven't opened a practice case for a while. That's all it does.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      {% include "programs/manage/_field.html" with field=form.enabled %}
+      <fieldset class="mb-3">
+        <legend class="form-label">{{ form.interval_days.label }}</legend>
+        {% for radio in form.interval_days %}<div class="form-check">{{ radio.tag }}<label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>{% endfor %}
+        <div class="form-text">{{ form.interval_days.help_text }}</div>
+        {% for error in form.interval_days.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      </fieldset>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+    {% else %}
+    <p class="mb-0">Practice reminders need the Practice Journey. It is switched off or hidden for your account. <a href="{% url 'journey:settings' %}">Journey settings</a></p>
+    {% endif %}
+  </div>
+  <section class="content-section" aria-labelledby="how-heading">
+    <h2 class="h5" id="how-heading">How reminders work</h2>
+    <ul class="small mb-0">
+      <li>At most one reminder at a time, and none if you practised within your chosen interval.</li>
+      <li>The wording is the same for everyone. It never mentions your progress or what you did or didn't do.</li>
+      <li>No streaks, no penalties: ignoring a reminder changes nothing.</li>
+      <li>Nothing is emailed or sent outside BugBounty Hub. Switching reminders off stops them immediately.</li>
+    </ul>
+  </section>
+</div></div>
+{% endblock %}

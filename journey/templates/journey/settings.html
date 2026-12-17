@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Journey settings · BugBounty Hub{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  {% if not preference.hidden %}<nav aria-label="Breadcrumb" class="small mb-2"><a href="{% url 'journey:home' %}">Practice Journey</a> <span aria-hidden="true">›</span> <span aria-current="page">Settings</span></nav>{% endif %}
+  <div class="form-panel mb-4">
+    <h1 class="h3">Journey settings</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_errors.html" %}
+      <fieldset class="mb-3">
+        <legend class="form-label">{{ form.celebration.label }}</legend>
+        {% for radio in form.celebration %}
+        <div class="form-check">{{ radio.tag }}<label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+        {% endfor %}
+        <div class="form-text">{{ form.celebration.help_text }}</div>
+      </fieldset>
+      {% include "programs/manage/_field.html" with field=form.hidden %}
+      <button type="submit" class="btn btn-primary">Save settings</button>
+    </form>
+  </div>
+  {% if feedback_nav.enabled and not preference.hidden %}<p class="small text-body-secondary">Optional practice reminders, off unless you switch them on: <a href="{% url 'feedback:reminders' %}">Practice reminders</a>.</p>{% endif %}
+  <section class="content-section" aria-labelledby="data-heading">
+    <h2 class="h5" id="data-heading">Your practice data</h2>
+    <ul class="small">
+      <li>Stored: which case versions you started and completed, when, and how many times you checked answers before completing each one.</li>
+      <li>Never stored: the answers you choose.</li>
+      <li>Only you see your progress. Administrators see totals across all researchers, never individual progress. Organisations never see practice data.</li>
+    </ul>
+    <p class="small">You currently have {{ overview.done }} completed case{{ overview.done|pluralize }}.</p>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'journey:reset' %}">Reset my practice…</a>
+  </section>
+</div></div>
+{% endblock %}
